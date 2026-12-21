@@ -55,6 +55,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .strip{background:var(--red);color:var(--white);font-size:13px;padding-top:env(safe-area-inset-top)}
 .strip .wrap{display:flex;justify-content:space-between;align-items:center;min-height:32px;padding-top:6px;padding-bottom:6px;gap:12px;white-space:nowrap}
 .strip b{color:#FFD36B;font-weight:700}
+@media (max-width:420px){.strip .dates{display:none}}
 .strip .wrap>span:first-child{overflow:hidden;text-overflow:ellipsis;min-width:0}
 .strip-r{display:flex;align-items:center;gap:10px;flex:none}
 .strip a.home{color:var(--white);text-decoration:none;opacity:.85}
@@ -254,6 +255,36 @@ dialog.taxi::backdrop{background:rgba(30,20,16,.6)}
 .a2hs button{border:2px solid var(--ink);background:none;font-weight:700;min-height:44px;padding:0 12px}
 .toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + 16px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--sign);padding:10px 16px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s,transform .3s cubic-bezier(.16,1,.3,1);z-index:40}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.act{pointer-events:auto;display:flex;align-items:center;gap:12px;padding:6px 8px 6px 16px}
+.toast.act button{border:2px solid var(--sign);background:none;color:var(--sign);font:700 14px var(--sans);min-height:40px;padding:0 12px}
+/* ---------- shared data: who, sync, editing, hearts ---------- */
+.me-btn{background:var(--sign)}
+dialog.who{border:3px solid var(--ink);padding:20px;max-width:min(360px,calc(100% - 32px));background:var(--white);color:var(--ink)}
+dialog.who::backdrop{background:rgba(30,20,16,.6)}
+dialog.who h2{margin:0 0 4px}
+.sync::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink-3);margin-right:6px;vertical-align:1px}
+.sync[data-state="ok"]::before{background:#2E7D32}
+.sync[data-state="denied"]::before,.sync[data-state="off"]::before{background:var(--sign)}
+.dayby{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px;margin:0 0 12px;font-size:13px;color:var(--ink-2)}
+.editbox{background:var(--white);border:3px solid var(--ink);padding:14px}
+.erows{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px}
+.erow{display:grid;gap:6px;border:2px solid var(--ink);padding:12px;background:var(--surface)}
+.erow.lock{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;border-style:dashed;background:var(--white)}
+.erow input,.erow textarea,.erow select{font:15px var(--sans);border:2px solid var(--ink-3);background:var(--white);padding:8px 10px;min-height:44px;min-width:0;width:100%;box-sizing:border-box;border-radius:0;color:var(--ink)}
+.erow textarea{min-height:64px;resize:vertical}
+.erow .r1{display:grid;grid-template-columns:minmax(0,1fr) 4.75em 44px;gap:6px;align-items:center}
+.erow input[type="time"],.erow select{padding-left:6px;padding-right:4px}
+.erow [data-f="n"]{font-weight:700}
+.btn.del{padding:0;justify-content:center}
+.chk{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;min-height:44px;padding:0 4px}
+.chk input{width:20px;height:20px;min-height:0}
+.conflict[hidden]{display:none}
+.conflict{background:var(--sign);border:2px solid var(--ink);padding:12px;margin:0 0 12px;font-weight:700;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.btn.heart.on{background:var(--red);border-color:var(--red);color:var(--white)}
+.loves{display:inline-flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;font-weight:700;color:var(--red);align-items:center}
+.loves span{display:inline-flex;align-items:center;gap:3px}.loves .icon{width:14px;height:14px}
+.card .actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 
 @media (min-width:760px){
   .band .wrap{grid-template-columns:80px 1fr 56px}
@@ -296,10 +327,14 @@ dialog.taxi::backdrop{background:rgba(30,20,16,.6)}
   <symbol id="i-clock" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></symbol>
   <symbol id="i-dong" viewBox="0 0 24 24"><path d="M14 2h2.6v2H19v2h-2.4v10.4h-2.4v-1.2c-.8 1-2 1.5-3.4 1.5-2.7 0-4.6-2.1-4.6-5s1.9-5 4.6-5c1.4 0 2.6.5 3.4 1.4V6h-4.2V4H14V2zm-2.9 7.2c-1.6 0-2.6 1.2-2.6 3s1 3 2.6 3 2.7-1.2 2.7-3-1.1-3-2.7-3zM6 19h12.6v2.2H6z"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></symbol>
+  <symbol id="i-add" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></symbol>
+  <symbol id="i-del" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></symbol>
   <symbol id="i-lantern" viewBox="0 0 24 24"><path d="M11 1h2v2h2v2.2c3 1.1 5 3.8 5 6.8s-2 5.7-5 6.8V21h-2v2h-2v-2H9v-2.2C6 17.7 4 15 4 12s2-5.7 5-6.8V3h2V1zm1 6c-1.2 0-2 2.2-2 5s.8 5 2 5 2-2.2 2-5-.8-5-2-5z"/></symbol>
 </svg>
 
-<div class="strip"><div class="wrap"><span>胡志明 <b>1/15–1/18</b> · <a class="home" href="../">清邁站</a></span><span class="strip-r"><span id="phase">—</span><button type="button" class="sos-btn" id="sosBtn"><svg class="icon"><use href="#i-phone"/></svg>緊急電話</button></span></div></div>
+<div class="strip"><div class="wrap"><span>胡志明 <b class="dates">1/15–1/18 · </b><span id="phase">—</span></span><span class="strip-r"><button type="button" class="sos-btn me-btn" id="meBtn">我是誰？</button><button type="button" class="sos-btn" id="sosBtn"><svg class="icon"><use href="#i-phone"/></svg>緊急電話</button></span></div></div>
 
 <header class="band" id="band">
   <div class="wrap">
@@ -344,7 +379,9 @@ dialog.taxi::backdrop{background:rgba(30,20,16,.6)}
     <button type="button" data-f="spot" aria-pressed="false">景點</button>
     <button type="button" data-f="food" aria-pressed="false">吃喝</button>
     <button type="button" data-f="bk" aria-pressed="false">只看備案</button>
+    <button type="button" data-f="heart" aria-pressed="false">有愛心</button>
   </div>
+  <p class="note">按「想去」兩個人都看得到 · <span class="sync" data-sync></span></p>
   <div id="listBody"></div>
 </section>
 
@@ -383,7 +420,7 @@ dialog.taxi::backdrop{background:rgba(30,20,16,.6)}
 <!-- ================= 待辦 ================= -->
 <section class="view" id="view-todo" aria-labelledby="t-todo" hidden>
   <h2 id="t-todo">待辦清單</h2>
-  <div class="progress"><span><b id="doneCount">0</b> / <span id="allCount">0</span> 完成</span><span class="note">只記在這支手機的瀏覽器</span></div>
+  <div class="progress"><span><b id="doneCount">0</b> / <span id="allCount">0</span> 完成</span><span class="note"><span id="checkNote"></span> · <span class="sync" data-sync></span></span></div>
   <div class="meter" aria-hidden="true"><i id="meter"></i></div>
   <div id="checkGroups"></div>
 </section>
@@ -438,6 +475,7 @@ dialog.taxi::backdrop{background:rgba(30,20,16,.6)}
     <a href="tel:+886800085095"><b>+886 800 085 095</b><span>外交部旅外國人急難救助</span></a>
   </div>
   <p class="note" style="margin-top:12px">辦事處電話是 2026/12 在外交部領事事務局網站查到的，出發前可再確認。</p>
+  <p class="note"><a href="../">回清邁站</a></p>
 </section>
 </main>
 
@@ -459,6 +497,11 @@ dialog.taxi::backdrop{background:rgba(30,20,16,.6)}
     <button class="btn primary" type="button" id="closeTaxi" style="align-self:flex-start">關閉</button>
   </div>
 </dialog>
+<dialog class="who" id="meDlg" aria-labelledby="meTitle">
+  <h2 id="meTitle">你是誰？</h2>
+  <p class="note">改行程、按愛心時會顯示名字。只記在這支手機。</p>
+  <div class="actions"><button class="btn primary" type="button" data-me="howard">Howard</button><button class="btn primary" type="button" data-me="baobao">寶寶</button><button class="btn" type="button" data-me="close">取消</button></div>
+</dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -466,51 +509,55 @@ dialog.taxi::backdrop{background:rgba(30,20,16,.6)}
 "use strict";
 const $=s=>document.querySelector(s);
 
-/* Every timed thing in the trip. t = ISO time with its own zone (Taipei +08, Ho Chi Minh +07). */
+/* ---------- trip data ----------
+   Default itinerary. The live one is in Firebase /hcmc/plan/{YYYY-MM-DD} and wins when present.
+   hm = local time at that stop; tz = its zone (+08:00 Taipei, otherwise +07:00 Ho Chi Minh).
+   lock = flights and airport check-in: can't be edited, moved or deleted. opt = shown as 可選. */
 const DAYS=[
  {d:15,wd:"五",title:"抵達、市中心散步",tag:"週五夜",tip:"早上 4 點多就要起床，下午留了回飯店休息的時間。",stops:[
-  {t:"2027-01-15T05:45+08:00",hm:"05:45",i:"bag",n:"到桃園機場第二航廈",vn:"",go:"越南航空櫃台報到、託運",body:"護照、電子簽證核准信（印出來）帶在身上。",q:""},
-  {t:"2027-01-15T07:45+08:00",hm:"07:45",i:"plane",n:"VN571 飛往胡志明",vn:"",go:"桃園 T2 → 新山一 T2 · 3 小時 40 分",body:"空中巴士 A321，有餐點。越南比台灣慢 1 小時，落地後手錶調回 1 小時。",q:""},
-  {t:"2027-01-15T10:25+07:00",hm:"10:25",i:"plane",n:"抵達新山一機場",vn:"Sân bay Tân Sơn Nhất",go:"入境 → 換一點越南盾 → Grab",body:"入境出示護照和電子簽證。機場先換少量現金就好，其餘到市區金店換。在 Grab App 叫車，到指定上車區等。",q:"Tan Son Nhat International Airport Terminal 2"},
-  {t:"2027-01-15T12:00+07:00",hm:"12:00",i:"bed",n:"Three Oaks 4 寄放行李",vn:"",go:"Grab 30–45 分",body:"入住通常 14:00 後，先寄放行李。",q:"Three Oaks 4 Ho Chi Minh"},
-  {t:"2027-01-15T12:30+07:00",hm:"12:30",i:"food",n:"午餐：Bánh Mì Huỳnh Hoa",vn:"Bánh Mì Huỳnh Hoa",go:"飯店旁邊",body:"料多到爆，一個兩人分剛好。常排隊但動得很快。",q:"Bánh Mì Huỳnh Hoa Lê Thị Riêng"},
-  {t:"2027-01-15T13:30+07:00",hm:"13:30",i:"bag",n:"濱城市場",vn:"Chợ Bến Thành",go:"步行約 15 分",body:"觀光市場，要殺價。今天先看，Day 4 早上再回來補買。",q:"Chợ Bến Thành"},
-  {t:"2027-01-15T14:30+07:00",hm:"14:30",i:"cup",n:"Little HaNoi Egg Coffee",vn:"Yersin 店",go:"步行",body:"我們的附註：蛋咖啡和芒果吐司。順便躲中午的熱。",q:"Little HaNoi Egg Coffee Yersin"},
-  {t:"2027-01-15T15:30+07:00",hm:"15:30",i:"bed",n:"回飯店入住、休息",vn:"",go:"Grab 或步行",body:"",q:""},
-  {t:"2027-01-15T17:00+07:00",hm:"17:00",i:"museum",n:"郵政局 → 聖母院 → 書街",vn:"Bưu điện Trung tâm Sài Gòn",go:"Grab 約 10 分",body:"郵局是法式黃色建築，可以寄明信片。聖母院 Google 顯示暫時關閉（還在修復），只看外觀。旁邊的書街 Đường sách 可以順便逛。",q:"Bưu điện Trung tâm Sài Gòn"},
-  {t:"2027-01-15T18:30+07:00",hm:"18:30",i:"food",n:"晚餐：Quán Ngon Sài Gòn",vn:"Quán Ngon Sài Gòn",go:"步行",body:"我們的附註：海鮮炒冬粉，山步五時 YouTuber 推薦。",q:"Quán Ngon Sài Gòn"},
-  {t:"2027-01-15T20:00+07:00",hm:"20:00",i:"moon",n:"Nguyen Hue 步行街",vn:"Phố đi bộ Nguyễn Huệ",go:"步行",body:"週五晚上很熱鬧，盡頭是市政廳。還有力氣可以上 Bitexco 49 樓的 Saigon Skydeck 看夜景（約 20–30 萬₫，可選）。",q:"Phố đi bộ Nguyễn Huệ"}
+  {hm:"05:45",tz:"+08:00",lock:true,i:"bag",n:"到桃園機場第二航廈",vn:"",go:"越南航空櫃台報到、託運",body:"護照、電子簽證核准信（印出來）帶在身上。",q:""},
+  {hm:"07:45",tz:"+08:00",lock:true,i:"plane",n:"VN571 飛往胡志明",vn:"",go:"桃園 T2 → 新山一 T2 · 3 小時 40 分",body:"空中巴士 A321，有餐點。越南比台灣慢 1 小時，落地後手錶調回 1 小時。",q:""},
+  {hm:"10:25",lock:true,i:"plane",n:"抵達新山一機場",vn:"Sân bay Tân Sơn Nhất",go:"入境 → 換一點越南盾 → Grab",body:"入境出示護照和電子簽證。機場先換少量現金就好，其餘到市區金店換。在 Grab App 叫車，到指定上車區等。",q:"Tan Son Nhat International Airport Terminal 2"},
+  {hm:"12:00",i:"bed",n:"Three Oaks 4 寄放行李",vn:"",go:"Grab 30–45 分",body:"入住通常 14:00 後，先寄放行李。",q:"Three Oaks 4 Ho Chi Minh"},
+  {hm:"12:30",i:"food",n:"午餐：Bánh Mì Huỳnh Hoa",vn:"Bánh Mì Huỳnh Hoa",go:"飯店旁邊",body:"料多到爆，一個兩人分剛好。常排隊但動得很快。",q:"Bánh Mì Huỳnh Hoa Lê Thị Riêng"},
+  {hm:"13:30",i:"bag",n:"濱城市場",vn:"Chợ Bến Thành",go:"步行約 15 分",body:"觀光市場，要殺價。今天先看，Day 4 早上再回來補買。",q:"Chợ Bến Thành"},
+  {hm:"14:30",i:"cup",n:"Little HaNoi Egg Coffee",vn:"Yersin 店",go:"步行",body:"我們的附註：蛋咖啡和芒果吐司。順便躲中午的熱。",q:"Little HaNoi Egg Coffee Yersin"},
+  {hm:"15:30",i:"bed",n:"回飯店入住、休息",vn:"",go:"Grab 或步行",body:"",q:""},
+  {hm:"17:00",i:"museum",n:"郵政局 → 聖母院 → 書街",vn:"Bưu điện Trung tâm Sài Gòn",go:"Grab 約 10 分",body:"郵局是法式黃色建築，可以寄明信片。聖母院 Google 顯示暫時關閉（還在修復），只看外觀。旁邊的書街 Đường sách 可以順便逛。",q:"Bưu điện Trung tâm Sài Gòn"},
+  {hm:"18:30",i:"food",n:"晚餐：Quán Ngon Sài Gòn",vn:"Quán Ngon Sài Gòn",go:"步行",body:"我們的附註：海鮮炒冬粉，山步五時 YouTuber 推薦。",q:"Quán Ngon Sài Gòn"},
+  {hm:"20:00",i:"moon",n:"Nguyen Hue 步行街",vn:"Phố đi bộ Nguyễn Huệ",go:"步行",body:"週五晚上很熱鬧，盡頭是市政廳。還有力氣可以上 Bitexco 49 樓的 Saigon Skydeck 看夜景（約 20–30 萬₫，可選）。",q:"Phố đi bộ Nguyễn Huệ"}
  ]},
  {d:16,wd:"六",title:"古芝地道 + 湄公河",tag:"一日團",tip:"一整天約 12 小時，5–6 小時在車上。帶防曬、防蚊液、薄外套、現金。",stops:[
-  {t:"2027-01-16T07:00+07:00",hm:"07:00",i:"bus",n:"一日團到飯店接人",vn:"",go:"Klook / KKday 訂的團",body:"前一晚確認集合時間和地點。",q:""},
-  {t:"2027-01-16T09:00+07:00",hm:"09:00",i:"tree",n:"古芝地道",vn:"Địa đạo Củ Chi",go:"車程約 1.5–2 小時",body:"鑽地道、看陷阱和地下廚房，約 2 小時。穿不怕髒的衣服和好走的鞋。",q:"Địa đạo Củ Chi"},
-  {t:"2027-01-16T11:30+07:00",hm:"11:30",i:"food",n:"往湄公河移動、午餐",vn:"",go:"午餐通常含在團裡",body:"",q:""},
-  {t:"2027-01-16T14:00+07:00",hm:"14:00",i:"boat",n:"湄公河三角洲",vn:"Đồng bằng sông Cửu Long",go:"美萩 / 檳椥一帶",body:"手搖船穿椰林、椰子糖工坊、水果、南部民謠。",q:""},
-  {t:"2027-01-16T19:00+07:00",hm:"19:00",i:"bed",n:"回飯店洗澡",vn:"",go:"",body:"",q:""},
-  {t:"2027-01-16T20:00+07:00",hm:"20:00",i:"food",n:"晚餐：Bếp Mẹ Ỉn",vn:"Bếp Mẹ Ỉn – Vietnamese Restaurant",go:"4.8 分那家，在 Bùi Viện 附近",body:"我們的附註：Must Try 都好吃。",q:"Bếp Mẹ Ỉn Vietnamese Restaurant Bui Vien"},
-  {t:"2027-01-16T21:30+07:00",hm:"21:30",i:"moon",n:"Bùi Viện 步行街",vn:"Phố đi bộ Bùi Viện",go:"步行",body:"週六晚最熱鬧。累了就只走一圈。酒吧先問價，注意隨身物品。",q:"Phố đi bộ Bùi Viện"}
+  {hm:"07:00",i:"bus",n:"一日團到飯店接人",vn:"",go:"Klook / KKday 訂的團",body:"前一晚確認集合時間和地點。",q:""},
+  {hm:"09:00",i:"tree",n:"古芝地道",vn:"Địa đạo Củ Chi",go:"車程約 1.5–2 小時",body:"鑽地道、看陷阱和地下廚房，約 2 小時。穿不怕髒的衣服和好走的鞋。",q:"Địa đạo Củ Chi"},
+  {hm:"11:30",i:"food",n:"往湄公河移動、午餐",vn:"",go:"午餐通常含在團裡",body:"",q:""},
+  {hm:"14:00",i:"boat",n:"湄公河三角洲",vn:"Đồng bằng sông Cửu Long",go:"美萩 / 檳椥一帶",body:"手搖船穿椰林、椰子糖工坊、水果、南部民謠。",q:""},
+  {hm:"19:00",i:"bed",n:"回飯店洗澡",vn:"",go:"",body:"",q:""},
+  {hm:"20:00",i:"food",n:"晚餐：Bếp Mẹ Ỉn",vn:"Bếp Mẹ Ỉn – Vietnamese Restaurant",go:"4.8 分那家，在 Bùi Viện 附近",body:"我們的附註：Must Try 都好吃。",q:"Bếp Mẹ Ỉn Vietnamese Restaurant Bui Vien"},
+  {hm:"21:30",i:"moon",n:"Bùi Viện 步行街",vn:"Phố đi bộ Bùi Viện",go:"步行",body:"週六晚最熱鬧。累了就只走一圈。酒吧先問價，注意隨身物品。",q:"Phố đi bộ Bùi Viện"}
  ]},
  {d:17,wd:"日",title:"經典路線與大餐",tag:"市區",tip:"中午最熱，14:30 回飯店休息，傍晚再出門。",stops:[
-  {t:"2027-01-17T07:30+07:00",hm:"07:30",i:"food",n:"早餐：Phở Minh",vn:"Phở Minh",go:"",body:"我們的附註：必比登推薦。",q:"Phở Minh Ho Chi Minh"},
-  {t:"2027-01-17T08:30+07:00",hm:"08:30",i:"museum",n:"獨立宮",vn:"Dinh Độc Lập",go:"約 1.5 小時 · 約 65,000₫",body:"南越總統府，地下室作戰指揮室值得看。中午可能休息，以現場為準。",q:"Dinh Độc Lập"},
-  {t:"2027-01-17T10:15+07:00",hm:"10:15",i:"museum",n:"戰爭遺跡博物館",vn:"Bảo tàng Chứng tích Chiến tranh",go:"步行到隔壁 · 約 40,000₫",body:"越戰史料，部分照片很衝擊，心理準備一下。約 1.5 小時。",q:"Bảo tàng Chứng tích Chiến tranh"},
-  {t:"2027-01-17T12:00+07:00",hm:"12:00",i:"food",n:"午餐：Mặn Mòi",vn:"Mặn Mòi, Tao Đàn",go:"博物館旁邊",body:"",q:"Mặn Mòi Tao Đàn"},
-  {t:"2027-01-17T13:30+07:00",hm:"13:30",i:"museum",n:"新定教堂 + 新定市場",vn:"Nhà thờ Tân Định",go:"Grab 約 10 分",body:"粉紅色教堂拍照，旁邊市場賣布料和在地小吃。",q:"Nhà thờ Tân Định"},
-  {t:"2027-01-17T14:30+07:00",hm:"14:30",i:"bed",n:"回飯店休息",vn:"",go:"",body:"",q:""},
-  {t:"2027-01-17T16:30+07:00",hm:"16:30",i:"boat",n:"Saigon Waterbus 看日落",vn:"Bến Bạch Đằng",go:"Grab 到 Bạch Đằng 碼頭",body:"搭到 Bình An 或 Thanh Đa 再坐回來，約 1–1.5 小時。日落約 17:45。班次先查時刻表。",q:"Saigon Waterbus Bạch Đằng"},
-  {t:"2027-01-17T19:00+07:00",hm:"19:00",i:"food",n:"大餐：Anan Saigon",vn:"Anan Saigon",go:"要先訂位",body:"這趟的一頓大餐，現代越南菜，人均超過 100 萬₫。",q:"Anan Saigon"},
-  {t:"2027-01-17T21:00+07:00",hm:"21:00",i:"moon",n:"Hồ Thị Kỷ 夜市",vn:"Chợ đêm Hồ Thị Kỷ",go:"Grab 約 10 分",opt:true,body:"小吃巷加花市，吃甜點、宵夜。回飯店後順便把行李收一收。",q:"Chợ đêm Hồ Thị Kỷ"}
+  {hm:"07:30",i:"food",n:"早餐：Phở Minh",vn:"Phở Minh",go:"",body:"我們的附註：必比登推薦。",q:"Phở Minh Ho Chi Minh"},
+  {hm:"08:30",i:"museum",n:"獨立宮",vn:"Dinh Độc Lập",go:"約 1.5 小時 · 約 65,000₫",body:"南越總統府，地下室作戰指揮室值得看。中午可能休息，以現場為準。",q:"Dinh Độc Lập"},
+  {hm:"10:15",i:"museum",n:"戰爭遺跡博物館",vn:"Bảo tàng Chứng tích Chiến tranh",go:"步行到隔壁 · 約 40,000₫",body:"越戰史料，部分照片很衝擊，心理準備一下。約 1.5 小時。",q:"Bảo tàng Chứng tích Chiến tranh"},
+  {hm:"12:00",i:"food",n:"午餐：Mặn Mòi",vn:"Mặn Mòi, Tao Đàn",go:"博物館旁邊",body:"",q:"Mặn Mòi Tao Đàn"},
+  {hm:"13:30",i:"museum",n:"新定教堂 + 新定市場",vn:"Nhà thờ Tân Định",go:"Grab 約 10 分",body:"粉紅色教堂拍照，旁邊市場賣布料和在地小吃。",q:"Nhà thờ Tân Định"},
+  {hm:"14:30",i:"bed",n:"回飯店休息",vn:"",go:"",body:"",q:""},
+  {hm:"16:30",i:"boat",n:"Saigon Waterbus 看日落",vn:"Bến Bạch Đằng",go:"Grab 到 Bạch Đằng 碼頭",body:"搭到 Bình An 或 Thanh Đa 再坐回來，約 1–1.5 小時。日落約 17:45。班次先查時刻表。",q:"Saigon Waterbus Bạch Đằng"},
+  {hm:"19:00",i:"food",n:"大餐：Anan Saigon",vn:"Anan Saigon",go:"要先訂位",body:"這趟的一頓大餐，現代越南菜，人均超過 100 萬₫。",q:"Anan Saigon"},
+  {hm:"21:00",i:"moon",n:"Hồ Thị Kỷ 夜市",vn:"Chợ đêm Hồ Thị Kỷ",go:"Grab 約 10 分",opt:true,body:"小吃巷加花市，吃甜點、宵夜。回飯店後順便把行李收一收。",q:"Chợ đêm Hồ Thị Kỷ"}
  ]},
  {d:18,wd:"一",title:"最後一碗河粉，回家",tag:"移動日",tip:"週一早上會塞車，10:00 一定要出發去機場。",stops:[
-  {t:"2027-01-18T07:30+07:00",hm:"07:30",i:"food",n:"早餐：Phở Việt Nam",vn:"Phở Việt Nam",go:"",body:"我們的附註：米其林推薦。不想吃河粉就換 Bò Kho Gánh（燉牛肉）。",q:"Phở Việt Nam Ho Chi Minh"},
-  {t:"2027-01-18T08:30+07:00",hm:"08:30",i:"bag",n:"補買伴手禮",vn:"Chợ Bến Thành",go:"濱城市場或附近超市",body:"咖啡、腰果、果乾、胡椒、蓮花茶。",q:"Chợ Bến Thành"},
-  {t:"2027-01-18T09:30+07:00",hm:"09:30",i:"bed",n:"回飯店退房",vn:"",go:"",body:"行李秤一下，越捷超重很貴。",q:""},
-  {t:"2027-01-18T10:00+07:00",hm:"10:00",i:"bus",n:"Grab 去機場",vn:"Sân bay Tân Sơn Nhất",go:"約 45 分 · 15–25 萬₫",body:"",q:"Tan Son Nhat International Airport Terminal 2"},
-  {t:"2027-01-18T10:45+07:00",hm:"10:45",i:"check",n:"新山一 T2 越捷報到",vn:"",go:"",body:"剩下的越南盾可以在機場買咖啡或伴手禮花掉。",q:""},
-  {t:"2027-01-18T13:35+07:00",hm:"13:35",i:"plane",n:"VJ842 飛回台北",vn:"",go:"新山一 T2 → 桃園 T1 · 3 小時 25 分",body:"空中巴士 A321。",q:""},
-  {t:"2027-01-18T18:00+08:00",hm:"18:00",i:"plane",n:"抵達桃園第一航廈",vn:"",go:"歡迎回家",body:"注意是第一航廈，接機或停車的人別跑錯。",q:""}
+  {hm:"07:30",i:"food",n:"早餐：Phở Việt Nam",vn:"Phở Việt Nam",go:"",body:"我們的附註：米其林推薦。不想吃河粉就換 Bò Kho Gánh（燉牛肉）。",q:"Phở Việt Nam Ho Chi Minh"},
+  {hm:"08:30",i:"bag",n:"補買伴手禮",vn:"Chợ Bến Thành",go:"濱城市場或附近超市",body:"咖啡、腰果、果乾、胡椒、蓮花茶。",q:"Chợ Bến Thành"},
+  {hm:"09:30",i:"bed",n:"回飯店退房",vn:"",go:"",body:"行李秤一下，越捷超重很貴。",q:""},
+  {hm:"10:00",i:"bus",n:"Grab 去機場",vn:"Sân bay Tân Sơn Nhất",go:"約 45 分 · 15–25 萬₫",body:"",q:"Tan Son Nhat International Airport Terminal 2"},
+  {hm:"10:45",lock:true,i:"check",n:"新山一 T2 越捷報到",vn:"",go:"",body:"剩下的越南盾可以在機場買咖啡或伴手禮花掉。",q:""},
+  {hm:"13:35",lock:true,i:"plane",n:"VJ842 飛回台北",vn:"",go:"新山一 T2 → 桃園 T1 · 3 小時 25 分",body:"空中巴士 A321。",q:""},
+  {hm:"18:00",tz:"+08:00",lock:true,i:"plane",n:"抵達桃園第一航廈",vn:"",go:"歡迎回家",body:"注意是第一航廈，接機或停車的人別跑錯。",q:""}
  ]}
 ];
+DAYS.forEach(day=>day.stops.forEach((s,i)=>{s.id="s"+day.d+"-"+i}));
 const DEADLINES=[
  {t:"2027-01-01T23:59+08:00",lbl:"電子簽證送件（建議）",hm:"01/01 23:59",view:"todo",go:"evisa.gov.vn · 約 3–5 個工作天"},
  {t:"2027-01-10T23:59+08:00",lbl:"訂好一日團與 Anan",hm:"01/10 23:59",view:"todo",go:"Klook / KKday、餐廳訂位"},
@@ -593,6 +640,9 @@ const CHECKS=[
   ["checkin","1/17 辦 VJ842 網路報到","",""]
  ]}
 ];
+/* The two of us. Keys are Firebase path names: never rename them. */
+const PEOPLE={howard:"Howard",baobao:"寶寶"};
+const STOP_ICONS=[["pin","地點"],["food","吃"],["cup","咖啡"],["museum","景點"],["bag","購物"],["moon","夜晚"],["boat","船"],["bus","交通"],["bed","飯店"],["tree","郊外"]];
 
 /* ---------- helpers ---------- */
 const TZ="Asia/Ho_Chi_Minh";
@@ -600,21 +650,93 @@ const now=()=>{const p=new URLSearchParams(location.search).get("now");return p?
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const KEY=k=>"hcm-"+k;
 const fmtDur=ms=>{const m=Math.round(ms/60000);if(m<1)return"現在";if(m<60)return m+" 分鐘後";const h=Math.floor(m/60),r=m%60;if(h<24)return h+" 小時"+(r?" "+r+" 分":"")+"後";const d=Math.floor(h/24),hh=h%24;return d+" 天"+(hh?" "+hh+" 小時":"")+"後"};
+const ago=ts=>{const m=Math.round((Date.now()-ts)/60000);if(m<1)return"剛剛";if(m<60)return m+" 分鐘前";const h=Math.floor(m/60);if(h<24)return h+" 小時前";return Math.floor(h/24)+" 天前"};
 const hcmDate=d=>Number(new Intl.DateTimeFormat("en-CA",{timeZone:TZ,day:"numeric"}).format(d));
 const hcmYM=d=>new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit"}).format(d);
 const mapHref=q=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 const icon=(n,c="icon")=>`<svg class="${c}"><use href="#i-${n}"/></svg>`;
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const ALL=[];DAYS.forEach(day=>day.stops.forEach((s,i)=>{s.id="s"+day.d+"-"+i;s.day=day.d;s.at=new Date(s.t);ALL.push(s)}));
-function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove("show"),1600)}
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dateOf=d=>"2027-01-"+d;
+const placeKey=p=>{let h=5381;for(const c of p.n)h=((h<<5)+h+c.codePointAt(0))>>>0;return "p"+h.toString(36)};
+function toast(msg,action){
+  const t=$("#toast");t.innerHTML="";t.append(document.createTextNode(msg));
+  if(action){const b=document.createElement("button");b.type="button";b.textContent=action.label;b.addEventListener("click",()=>{t.classList.remove("show");action.run()});t.append(b)}
+  t.classList.toggle("act",!!action);t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove("show"),action?8000:1600)}
 async function copy(text){try{await navigator.clipboard.writeText(text)}catch(e){const a=document.createElement("textarea");a.value=text;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(_){}a.remove()}toast("已複製 "+text)}
+
+/* ---------- who am I ---------- */
+let ME=store.get(KEY("me"),null);if(!PEOPLE[ME])ME=null;
+const meDlg=$("#meDlg");let meThen=null;
+function renderMe(){$("#meBtn").textContent=ME?PEOPLE[ME]:"我是誰？"}
+function askMe(then){meThen=then||null;if(meDlg.showModal)meDlg.showModal();else meDlg.setAttribute("open","")}
+function needMe(then){if(ME){then();return}askMe(then)}
+$("#meBtn").addEventListener("click",()=>askMe(null));
+meDlg.addEventListener("click",e=>{const b=e.target.closest("button[data-me]");if(!b)return;
+  if(b.dataset.me!=="close"){ME=b.dataset.me;store.set(KEY("me"),ME);renderMe();renderList();if(curDay)selectDay(curDay,false)}
+  meDlg.close();const f=meThen;meThen=null;if(f&&ME)f()});
+
+/* ---------- live data (Firebase Realtime Database, /hcmc) ----------
+   One stream for the whole /hcmc subtree: plan/{date}, checks/{id}, hearts/{who}/{placeKey}.
+   Last-seen copy is kept on the device so the page still works offline. */
+const FIREBASE_URL="https://thailand-2026-7304d-default-rtdb.asia-southeast1.firebasedatabase.app";
+const ROOT=FIREBASE_URL+"/hcmc";
+let LIVE=store.get(KEY("live"),{})||{};
+let SYNC="wait";   // wait | ok | off (offline / no stream) | denied (rules not set yet)
+function setAt(obj,path,val){
+  const ks=path.split("/").filter(Boolean);if(!ks.length)return val;
+  let o=obj;for(let i=0;i<ks.length-1;i++){if(typeof o[ks[i]]!=="object"||o[ks[i]]===null)o[ks[i]]={};o=o[ks[i]]}
+  if(val===null)delete o[ks[ks.length-1]];else o[ks[ks.length-1]]=val;return obj}
+function setSync(s){SYNC=s;renderSync()}
+function renderSync(){
+  const txt={wait:"連線中",ok:"已同步",off:"離線：顯示上次的資料",denied:"同步還沒開通：只存在這支手機"}[SYNC];
+  document.querySelectorAll("[data-sync]").forEach(el=>{el.textContent=txt;el.dataset.state=SYNC});
+  $("#checkNote").textContent=SYNC==="ok"?"兩個人的手機同步":SYNC==="denied"?"只記在這支手機":"離線時先記在這支手機";
+}
+let applyQueued=false;
+function applyLive(){
+  if(applyQueued)return;applyQueued=true;
+  requestAnimationFrame(()=>{applyQueued=false;store.set(KEY("live"),LIVE);
+    rebuildAll();renderBand();
+    if(curDay&&!(EDIT&&EDIT.day===curDay))selectDay(curDay,false);
+    if(EDIT)noteConflict();
+    renderChecks();renderList();});
+}
+async function fbGet(path){const r=await fetch(ROOT+path+".json",{cache:"no-store"});if(r.status===401||r.status===403){setSync("denied");throw new Error("denied")}if(!r.ok)throw new Error("http "+r.status);return r.json()}
+async function fbPut(path,val){const r=await fetch(ROOT+path+".json",val==null?{method:"DELETE"}:{method:"PUT",body:JSON.stringify(val)});if(r.status===401||r.status===403){setSync("denied");throw new Error("denied")}if(!r.ok)throw new Error("http "+r.status)}
+async function poll(){try{LIVE=(await fbGet(""))||{};setSync("ok");applyLive()}catch(e){if(SYNC!=="denied")setSync("off")}}
+let ES=null,pollTimer=null;
+function startLive(){
+  poll();
+  if(!("EventSource" in window)){pollTimer=setInterval(poll,15000);return}
+  try{ES=new EventSource(ROOT+".json")}catch(e){pollTimer=setInterval(poll,15000);return}
+  const onData=(e,patch)=>{let m;try{m=JSON.parse(e.data)}catch(_){return}if(!m)return;
+    if(patch){for(const k in (m.data||{}))setAt(LIVE,m.path+"/"+k,m.data[k])}
+    else if(m.path==="/")LIVE=m.data||{};else setAt(LIVE,m.path,m.data);
+    setSync("ok");applyLive()};
+  ES.addEventListener("put",e=>onData(e,false));
+  ES.addEventListener("patch",e=>onData(e,true));
+  ES.addEventListener("cancel",()=>{ES.close();ES=null;setSync("denied")});
+  ES.addEventListener("auth_revoked",()=>{ES.close();ES=null;setSync("denied")});
+  ES.onerror=()=>{if(SYNC==="denied"){ES&&ES.close();ES=null;return}setSync("off");if(!pollTimer)pollTimer=setInterval(()=>{if(SYNC!=="denied"&&(SYNC!=="ok"||!ES))poll()},15000)};
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&SYNC!=="denied")poll()});
+window.addEventListener("online",()=>{if(SYNC!=="denied")poll()});
+
+/* ---------- itinerary ---------- */
+let ALL=[];
+const livePlan=d=>{const p=LIVE.plan&&LIVE.plan[dateOf(d)];return p&&Array.isArray(p.stops)&&p.stops.length?p:null};
+function dayStops(d){const day=DAYS.find(x=>x.d===d),lp=livePlan(d);
+  const src=lp?lp.stops:day.stops;
+  return src.map(s=>Object.assign({},s,{day:d,at:new Date(dateOf(d)+"T"+s.hm+":00"+(s.tz||"+07:00"))})).sort((a,b)=>a.at-b.at)}
+function rebuildAll(){ALL=[];DAYS.forEach(day=>ALL.push(...dayStops(day.d)))}
+rebuildAll();
 
 /* ---------- sign band ---------- */
 let pinned=store.get(KEY("pin"),null);
 let lastKey="";
 function nextStop(){const n=now();return ALL.find(s=>s.at>n)||null}
 function currentStop(){const n=now();let c=null;for(const s of ALL){if(s.at<=n)c=s}return c}
-const DL_ITEMS=DEADLINES.filter(d=>!ALL.some(s=>s.t===d.t)).map((d,i)=>({id:"dl"+i,at:new Date(d.t),hm:d.hm,i:"clock",n:d.lbl,vn:"",go:d.go||"",deadline:true,view:d.view||"trip"}));
+const DL_ITEMS=DEADLINES.filter(d=>!d.t.startsWith("2027-01-1")||d.view).map((d,i)=>({id:"dl"+i,at:new Date(d.t),hm:d.hm,i:"clock",n:d.lbl,vn:"",go:d.go||"",deadline:true,view:d.view||"trip"}));
 function nextItem(){const n=now();return [...ALL,...DL_ITEMS].filter(x=>x.at>n).sort((a,b)=>a.at-b.at)[0]||null}
 function renderBand(){
   const n=now();
@@ -624,7 +746,7 @@ function renderBand(){
   let key,iconName,w,t,h,href;
   if(!s){key="done";iconName="check";w="胡志明行程已完成";t="歡迎回家";h="";href="#trip"}
   else{
-    key=s.id;iconName=s.i;
+    key=s.id+"|"+s.hm+"|"+s.n;iconName=s.i||"pin";
     const when=s.deadline?s.hm:`1/${s.day} ${s.hm}`;
     w=isPinned?`已選定 · ${when}`:`${when} · ${fmtDur(s.at-n)}`;
     t=s.n;h=[s.vn,s.go].filter(Boolean).join(" · ");
@@ -650,8 +772,8 @@ $("#bandGo").addEventListener("click",e=>{
   e.preventDefault();
   if(VIEWS.includes(href.slice(1))){showView(href.slice(1));window.scrollTo({top:0});return}
   const s=ALL.find(x=>"#"+x.id===href);if(!s)return;
-  showView("trip");selectDay(s.day,false);
-  setTimeout(()=>{const el=document.getElementById(s.id);if(el){el.querySelector("details").open=true;el.scrollIntoView({behavior:"smooth",block:"start"})}},0);
+  showView("trip");if(!(EDIT&&EDIT.day===s.day))selectDay(s.day,false);
+  setTimeout(()=>{const el=document.getElementById(s.id);if(el){const dt=el.querySelector("details");if(dt)dt.open=true;el.scrollIntoView({behavior:"smooth",block:"start"})}},0);
 });
 $("#unpin").addEventListener("click",()=>{pinned=null;store.set(KEY("pin"),null);renderBand();toast("已改回自動")});
 
@@ -672,67 +794,161 @@ function renderTabs(){
   const today=todayInTrip();
   $("#dayTabs").innerHTML=DAYS.map(d=>`<button type="button" role="tab" id="tab-${d.d}" aria-controls="dayPanel" aria-selected="${d.d===curDay}" tabindex="${d.d===curDay?0:-1}" class="${d.d===today?"today":""}" data-day="${d.d}"><b>1/${d.d}</b><span>${d.wd}${d.d===today?" · 今天":""}</span></button>`).join("");
 }
+function dayByline(d){const lp=livePlan(d);return lp&&lp.ts?`${esc(PEOPLE[lp.by]||lp.by||"有人")} ${ago(lp.ts)}改過這天`:"預設行程"}
 function selectDay(d,focus){
   if(!DAYS.some(x=>x.d===d))d=15;
+  if(EDIT&&EDIT.day!==d)EDIT=null;
   curDay=d;store.set(KEY("day"),d);renderTabs();
-  const day=DAYS.find(x=>x.d===d),n=now(),cur=currentStop(),nx=nextStop();
+  const day=DAYS.find(x=>x.d===d);
   $("#dayPanel").setAttribute("aria-labelledby","tab-"+d);
-  $("#dayPanel").innerHTML=`<div class="dayhead"><h2>1/${d}（${day.wd}）${day.title}</h2><span class="tag">${day.tag}</span></div>
-  ${day.tip?`<p class="daytip">${day.tip}</p>`:""}
-  <ol class="chain">${day.stops.map(s=>{
+  const head=`<div class="dayhead"><h2>1/${d}（${day.wd}）${day.title}</h2><span class="tag">${day.tag}</span></div>
+  <div class="dayby"><span><span class="sync" data-sync></span> · ${dayByline(d)}</span>${EDIT?"":`<button class="btn" type="button" id="editDay">${icon("edit")}編輯這天</button>`}</div>
+  ${day.tip?`<p class="daytip">${day.tip}</p>`:""}`;
+  $("#dayPanel").innerHTML=head+(EDIT?editForm():chainHtml(d));
+  renderSync();
+  if(focus)document.getElementById("tab-"+d).focus();
+}
+function chainHtml(d){
+  const n=now(),cur=currentStop(),nx=nextStop(),stops=ALL.filter(s=>s.day===d);
+  return `<ol class="chain">${stops.map(s=>{
     const nextOfS=ALL[ALL.indexOf(s)+1];
     const isNow=cur===s&&nextOfS&&n<nextOfS.at&&nx&&nx.day===s.day;
     const past=!isNow&&s.at<n;
-    const map=s.q?`<a class="btn" href="${mapHref(s.q)}" target="_blank" rel="noopener">${icon("pin")}Google 地圖</a><button class="btn" type="button" data-copy="${esc(s.q)}">${icon("copy")}複製越南文</button>`:"";
-    return `<li class="stop ${isNow?"now":""} ${past?"past":""}" id="${s.id}">
-      <div class="time">${icon(s.i)}<span>${s.hm}</span></div>
-      <details><summary><span class="name">${isNow?"現在 · ":""}${s.n}${s.opt?`<span class="opt">可選</span>`:""}</span>${s.vn?`<span class="vn" lang="vi">${s.vn}</span>`:""}${s.go?`<span class="go">${s.go}</span>`:""}</summary>
-      <div class="body">${s.body?`<p>${s.body}</p>`:""}<div class="actions">${map}<button class="btn primary" type="button" data-pin="${s.id}">${icon("arrow")}設為下一步</button></div></div></details></li>`}).join("")}</ol>`;
-  if(focus)document.getElementById("tab-"+d).focus();
+    const map=s.q?`<a class="btn" href="${mapHref(s.q)}" target="_blank" rel="noopener">${icon("pin")}Google 地圖</a><button class="btn" type="button" data-copy="${esc(s.q)}">${icon("copy")}複製地名</button>`:"";
+    return `<li class="stop ${isNow?"now":""} ${past?"past":""}" id="${esc(s.id)}">
+      <div class="time">${icon(s.i||"pin")}<span>${esc(s.hm)}</span></div>
+      <details><summary><span class="name">${isNow?"現在 · ":""}${esc(s.n)}${s.opt?`<span class="opt">可選</span>`:""}${s.lock?`<span class="opt">鎖定</span>`:""}</span>${s.vn?`<span class="vn" lang="vi">${esc(s.vn)}</span>`:""}${s.go?`<span class="go">${esc(s.go)}</span>`:""}</summary>
+      <div class="body">${s.body?`<p>${esc(s.body)}</p>`:""}<div class="actions">${map}<button class="btn primary" type="button" data-pin="${esc(s.id)}">${icon("arrow")}設為下一步</button></div></div></details></li>`}).join("")}</ol>`;
 }
-$("#dayTabs").addEventListener("click",e=>{const b=e.target.closest("button[data-day]");if(b)selectDay(Number(b.dataset.day),false)});
-$("#dayTabs").addEventListener("keydown",e=>{const i=DAYS.findIndex(x=>x.d===curDay);let j=null;if(e.key==="ArrowRight")j=Math.min(i+1,DAYS.length-1);if(e.key==="ArrowLeft")j=Math.max(i-1,0);if(e.key==="Home")j=0;if(e.key==="End")j=DAYS.length-1;if(j!==null){e.preventDefault();selectDay(DAYS[j].d,true)}});
+$("#dayTabs").addEventListener("click",e=>{const b=e.target.closest("button[data-day]");if(b){if(EDIT&&!leaveEdit())return;selectDay(Number(b.dataset.day),false)}});
+$("#dayTabs").addEventListener("keydown",e=>{const i=DAYS.findIndex(x=>x.d===curDay);let j=null;if(e.key==="ArrowRight")j=Math.min(i+1,DAYS.length-1);if(e.key==="ArrowLeft")j=Math.max(i-1,0);if(e.key==="Home")j=0;if(e.key==="End")j=DAYS.length-1;if(j!==null){e.preventDefault();if(EDIT&&!leaveEdit())return;selectDay(DAYS[j].d,true)}});
 document.addEventListener("click",e=>{
   const c=e.target.closest("[data-copy]");if(c){e.preventDefault();copy(c.dataset.copy);return}
   const p=e.target.closest("[data-pin]");if(p){pinned=p.dataset.pin;store.set(KEY("pin"),pinned);renderBand();window.scrollTo({top:0,behavior:"smooth"});toast("已設為下一步")}
 });
 
-/* ---------- places ---------- */
+/* ---------- editing a day ----------
+   EDIT = {day, rows:[stop...], baseTs}. Saving re-reads the live day first: if the other person saved
+   since editing began, nothing is overwritten until you choose. Every save can be undone. */
+let EDIT=null;
+const clean=s=>{const o={id:s.id,hm:s.hm,i:s.i||"pin",n:s.n,vn:s.vn||"",go:s.go||"",body:s.body||"",q:s.q||""};if(s.tz)o.tz=s.tz;if(s.opt)o.opt=true;if(s.lock)o.lock=true;return o};
+function startEdit(){needMe(()=>{const lp=livePlan(curDay);EDIT={day:curDay,rows:dayStops(curDay).map(clean),baseTs:lp?lp.ts:null,conflict:false};selectDay(curDay,false);
+  const f=document.querySelector(".erow input:not([disabled])");if(f)f.focus({preventScroll:true})})}
+function readForm(){if(!EDIT)return;document.querySelectorAll(".erow[data-i]").forEach(li=>{const r=EDIT.rows[+li.dataset.i];if(!r||r.lock)return;
+  li.querySelectorAll("[data-f]").forEach(el=>{const f=el.dataset.f;r[f]=el.type==="checkbox"?el.checked:el.value.trim()});
+  if(!r.opt)delete r.opt})}
+function leaveEdit(){readForm();if(!EDIT)return true;const lp=livePlan(EDIT.day);const before=JSON.stringify((lp?lp.stops:DAYS.find(x=>x.d===EDIT.day).stops).map(clean));
+  if(JSON.stringify(EDIT.rows)!==before&&!EDIT.leaving){EDIT.leaving=true;toast("還沒儲存的修改：再點一次就放棄");setTimeout(()=>{if(EDIT)EDIT.leaving=false},3000);return false}
+  EDIT=null;return true}
+function editForm(){
+  const opts=sel=>STOP_ICONS.map(([v,l])=>`<option value="${v}" ${v===sel?"selected":""}>${l}</option>`).join("");
+  return `<div class="editbox" id="editBox">
+  <p class="conflict" id="conflict" ${EDIT.conflict?"":"hidden"}>${conflictText()}</p>
+  <ol class="erows">${EDIT.rows.map((r,i)=>r.lock?`<li class="erow lock"><b>${esc(r.hm)}</b><span>${esc(r.n)}</span><span class="note">航班相關，鎖定不能改</span></li>`:
+  `<li class="erow" data-i="${i}">
+    <div class="r1"><label class="sr" for="e${i}t">時間</label><input id="e${i}t" type="time" data-f="hm" value="${esc(r.hm)}" required>
+    <label class="sr" for="e${i}i">圖示</label><select id="e${i}i" data-f="i">${opts(r.i)}</select>
+    <button class="btn del" type="button" data-del="${i}" aria-label="刪除這一站">${icon("del")}</button></div>
+    <label class="sr" for="e${i}n">名稱</label><input id="e${i}n" data-f="n" value="${esc(r.n)}" placeholder="名稱" required>
+    <label class="sr" for="e${i}g">副標</label><input id="e${i}g" data-f="go" value="${esc(r.go)}" placeholder="怎麼去、價格、一句話提醒">
+    <label class="sr" for="e${i}b">說明</label><textarea id="e${i}b" data-f="body" rows="2" placeholder="說明（點開才看得到）">${esc(r.body)}</textarea>
+    <label class="sr" for="e${i}q">地圖搜尋</label><input id="e${i}q" data-f="q" value="${esc(r.q)}" placeholder="Google 地圖搜尋字（越南文地名最準）">
+    <label class="chk"><input type="checkbox" data-f="opt" ${r.opt?"checked":""}>可選（不一定去）</label>
+  </li>`).join("")}</ol>
+  <div class="actions">
+    <button class="btn" type="button" id="addStop">${icon("add")}新增一站</button>
+    <button class="btn primary" type="button" id="saveDay">${icon("check")}儲存並同步</button>
+    <button class="btn" type="button" id="cancelEdit">取消</button>
+    ${livePlan(EDIT.day)?`<button class="btn" type="button" id="resetDay">改回預設行程</button>`:""}
+  </div>
+  <p class="note">存檔時會依時間自動排序。航班相關的站鎖定不能改。存了之後 8 秒內可以復原。</p></div>`;
+}
+function conflictText(){const lp=livePlan(EDIT.day);return `${esc(lp?(PEOPLE[lp.by]||lp.by):"有人")} 剛剛也改了這天。<button class="btn" type="button" id="takeTheirs">看對方的版本（放棄我的）</button><button class="btn primary" type="button" id="forceMine">用我的覆蓋</button>`}
+function noteConflict(){const lp=livePlan(EDIT.day),ts=lp?lp.ts:null;if(ts!==EDIT.baseTs&&!EDIT.conflict){EDIT.conflict=true;const c=$("#conflict");if(c){c.innerHTML=conflictText();c.hidden=false}}}
+async function saveDay(force){
+  readForm();
+  const bad=EDIT.rows.find(r=>!r.lock&&(!/^\d\d:\d\d$/.test(r.hm)||!r.n));
+  if(bad){toast("每一站都要有時間和名稱");return}
+  const d=EDIT.day,date=dateOf(d);
+  let live=null;
+  try{live=await fbGet("/plan/"+date)}catch(e){toast(SYNC==="denied"?"同步還沒開通，存不了":"離線中，存不了，等有網路再存");return}
+  const liveTs=live&&live.ts||null;
+  if(liveTs!==EDIT.baseTs&&!force){EDIT.conflict=true;setAt(LIVE,"plan/"+date,live);selectDay(d,false);return}
+  const rows=EDIT.rows.map(clean).sort((a,b)=>new Date(date+"T"+a.hm+":00"+(a.tz||"+07:00"))-new Date(date+"T"+b.hm+":00"+(b.tz||"+07:00")));
+  const val={stops:rows,by:ME,ts:Date.now()};
+  try{await fbPut("/plan/"+date,val)}catch(e){toast("沒存成功，再試一次");return}
+  setAt(LIVE,"plan/"+date,val);EDIT=null;applyLive();selectDay(d,false);
+  toast("已儲存，兩個人都看得到",{label:"復原",run:async()=>{try{await fbPut("/plan/"+date,live);setAt(LIVE,"plan/"+date,live);applyLive();toast("已復原")}catch(e){toast("復原失敗")}}});
+}
+async function resetDay(){
+  const d=EDIT.day,date=dateOf(d);let live=null;
+  try{live=await fbGet("/plan/"+date);await fbPut("/plan/"+date,null)}catch(e){toast("沒改成功，再試一次");return}
+  setAt(LIVE,"plan/"+date,null);EDIT=null;applyLive();selectDay(d,false);
+  toast("已改回預設行程",{label:"復原",run:async()=>{try{await fbPut("/plan/"+date,live);setAt(LIVE,"plan/"+date,live);applyLive();toast("已復原")}catch(e){toast("復原失敗")}}});
+}
+$("#dayPanel").addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.id==="editDay")startEdit();
+  else if(t.id==="cancelEdit"){EDIT=null;selectDay(curDay,false)}
+  else if(t.id==="saveDay")saveDay(false);
+  else if(t.id==="forceMine")saveDay(true);
+  else if(t.id==="takeTheirs"){EDIT=null;selectDay(curDay,false);toast("已換成對方的版本")}
+  else if(t.id==="resetDay")resetDay();
+  else if(t.id==="addStop"){readForm();const last=EDIT.rows[EDIT.rows.length-1];
+    let hm="12:00";if(last&&/^\d\d:\d\d$/.test(last.hm)){const[h,m]=last.hm.split(":").map(Number);const x=Math.min(h*60+m+60,23*60+30);hm=String(Math.floor(x/60)).padStart(2,"0")+":"+String(x%60).padStart(2,"0")}
+    EDIT.rows.push({id:"n"+Date.now().toString(36),hm,i:"pin",n:"",vn:"",go:"",body:"",q:""});selectDay(curDay,false);
+    const f=document.getElementById("e"+(EDIT.rows.length-1)+"n");if(f){f.focus();f.scrollIntoView({block:"center"})}}
+  else if(t.dataset.del!=null){readForm();EDIT.rows.splice(+t.dataset.del,1);selectDay(curDay,false)}
+});
+
+/* ---------- places + hearts ---------- */
 const S_LABEL={in:"已排",bk:"備案",cut:"建議刪"};
 let filter=store.get(KEY("filter"),"all");
+const hearts=who=>(LIVE.hearts&&LIVE.hearts[who])||{};
 function placeCard(p){
-  const pill=`<span class="pill ${p.s}">${p.s==="in"?p.day:S_LABEL[p.s]}</span>`;
+  const k=placeKey(p),pill=`<span class="pill ${p.s}">${p.s==="in"?p.day:S_LABEL[p.s]}</span>`;
+  const mine=ME&&hearts(ME)[k],whoLove=Object.keys(PEOPLE).filter(w=>hearts(w)[k]);
   return `<div class="card ${p.s==="cut"?"cut":""}"><div class="top">${pill}<span class="n">${esc(p.n)}</span></div>
    ${p.vn?`<div class="vn" lang="vi">${esc(p.vn)}</div>`:""}
    ${p.mine?`<q>${esc(p.mine)}</q>`:""}${p.note?`<p>${esc(p.note)}</p>`:""}
-   ${p.q?`<div class="actions"><a class="btn" href="${mapHref(p.q)}" target="_blank" rel="noopener">${icon("pin")}Google 地圖</a></div>`:""}</div>`;
+   <div class="actions"><button class="btn heart ${mine?"on":""}" type="button" data-heart="${k}" aria-pressed="${!!mine}">${icon("heart")}${mine?"我想去":"想去"}</button>
+   ${p.q?`<a class="btn" href="${mapHref(p.q)}" target="_blank" rel="noopener">${icon("pin")}地圖</a>`:""}
+   ${whoLove.length?`<span class="loves">${whoLove.map(w=>`<span>${icon("heart")}${PEOPLE[w]}</span>`).join("")}</span>`:""}</div></div>`;
 }
 function renderList(){
   document.querySelectorAll("#filters button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.f===filter)));
-  const show=PLACES.filter(p=>filter==="all"||(filter==="bk"?p.s==="bk":p.k===filter));
+  const loved=p=>Object.keys(PEOPLE).some(w=>hearts(w)[placeKey(p)]);
+  const show=PLACES.filter(p=>filter==="all"||(filter==="bk"?p.s==="bk":filter==="heart"?loved(p):p.k===filter));
   const groups=[["in","已排進行程"],["bk","備案"],["cut","建議刪"]];
-  $("#listBody").innerHTML=groups.map(([s,label])=>{
+  const html=groups.map(([s,label])=>{
     const items=show.filter(p=>p.s===s);
     return items.length?`<h3>${label}（${items.length}）</h3><div class="cards">${items.map(placeCard).join("")}</div>`:"";
   }).join("");
+  $("#listBody").innerHTML=html||`<p class="note">還沒有人按愛心。</p>`;
 }
 $("#filters").addEventListener("click",e=>{const b=e.target.closest("button[data-f]");if(!b)return;filter=b.dataset.f;store.set(KEY("filter"),filter);renderList()});
+$("#listBody").addEventListener("click",e=>{const b=e.target.closest("button[data-heart]");if(!b)return;
+  needMe(async()=>{const k=b.dataset.heart,on=!hearts(ME)[k];
+    setAt(LIVE,`hearts/${ME}/${k}`,on?true:null);renderList();
+    try{await fbPut(`/hearts/${ME}/${k}`,on?true:null)}catch(e){setAt(LIVE,`hearts/${ME}/${k}`,on?null:true);renderList();toast(SYNC==="denied"?"同步還沒開通，愛心存不了":"沒存成功，再試一次")}})});
 
 /* ---------- flights ---------- */
 $("#flights").innerHTML=FLIGHTS.map(f=>`<div class="panel"><div class="head"><div class="pict">${icon("plane")}</div><div><div class="mega">${f.no}</div><div style="font-weight:700">${f.air} · ${f.date}</div></div></div>
  <div class="route"><div class="end"><b>${f.dep}</b><span>${f.from} ${f.fromT}</span></div><div class="mid">${icon("arrow")}${f.dur}</div><div class="end arr"><b>${f.arr}</b><span>${f.to} ${f.toT}</span></div></div>
  <div class="foot">${f.foot} · 時間皆為當地時間</div></div>`).join("");
 
-/* ---------- checklist ---------- */
+/* ---------- checklist (shared: /hcmc/checks/{id}) ---------- */
 const PRESET_DONE={flight:true,hotel:true};
-let done=Object.assign({},PRESET_DONE,store.get(KEY("checks"),{}));
+let localDone=store.get(KEY("checks"),{});
+const isDone=id=>{const lc=LIVE.checks||{};if(id in lc)return !!lc[id];if(id in localDone)return !!localDone[id];return !!PRESET_DONE[id]};
 const openDone=new Set();
-const checkLi=([id,t,d,due])=>{const on=!!done[id];
+const checkLi=([id,t,d,due])=>{const on=isDone(id);
   return `<li class="${on?"done":""}"><label><input type="checkbox" data-check="${id}" ${on?"checked":""}><span><span class="t">${t}${due?`<span class="due">${due}</span>`:""}</span>${d?`<span class="d">${d}</span>`:""}</span></label></li>`};
 function renderChecks(){
+  if(document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.check&&renderChecks.hold)return;
   let total=0,cnt=0;
   $("#checkGroups").innerHTML=CHECKS.map((g,gi)=>{
-    const open=g.items.filter(x=>!done[x[0]]),fin=g.items.filter(x=>done[x[0]]);
+    const open=g.items.filter(x=>!isDone(x[0])),fin=g.items.filter(x=>isDone(x[0]));
     total+=g.items.length;cnt+=fin.length;
     return `<h3>${g.g}</h3>`+
       (open.length?`<ul class="checks">${open.map(checkLi).join("")}</ul>`:`<p class="note">這一組全部完成了。</p>`)+
@@ -741,9 +957,11 @@ function renderChecks(){
   $("#doneCount").textContent=cnt;$("#allCount").textContent=total;$("#meter").style.width=(cnt/total*100)+"%";
 }
 $("#checkGroups").addEventListener("toggle",e=>{const g=e.target.dataset&&e.target.dataset.g;if(g==null)return;e.target.open?openDone.add(+g):openDone.delete(+g)},true);
-$("#checkGroups").addEventListener("change",e=>{const id=e.target.dataset.check;if(!id)return;done[id]=e.target.checked;store.set(KEY("checks"),done);
-  e.target.closest("li").classList.toggle("done",e.target.checked);
-  setTimeout(()=>{renderChecks();const el=document.querySelector(`[data-check="${id}"]`);if(el&&el.offsetParent)el.focus({preventScroll:true})},350)});
+$("#checkGroups").addEventListener("change",async e=>{const id=e.target.dataset.check;if(!id)return;const on=e.target.checked;
+  localDone[id]=on;store.set(KEY("checks"),localDone);setAt(LIVE,"checks/"+id,on);
+  e.target.closest("li").classList.toggle("done",on);
+  renderChecks.hold=true;setTimeout(()=>{renderChecks.hold=false;renderChecks();const el=document.querySelector(`[data-check="${id}"]`);if(el&&el.offsetParent)el.focus({preventScroll:true})},350);
+  try{await fbPut("/checks/"+id,on)}catch(err){/* stays on this phone; renderSync explains */}});
 
 /* ---------- converter ---------- */
 const vnd=$("#vnd"),twd=$("#twd"),rate=$("#rate");
@@ -783,11 +1001,14 @@ const standalone=navigator.standalone===true||matchMedia("(display-mode: standal
 if(isIOS&&!standalone&&!store.get(KEY("a2hsDone"),false))$("#a2hs").hidden=false;
 $("#a2hsClose").addEventListener("click",()=>{$("#a2hs").hidden=true;store.set(KEY("a2hsDone"),true)});
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(()=>{});
+window.addEventListener("beforeunload",e=>{if(EDIT){readForm();e.preventDefault();e.returnValue=""}});
 
 /* ---------- boot ---------- */
 curDay=defaultDay();
+renderMe();
 showView(location.hash.slice(1)||"trip",false);
-renderBoard();selectDay(curDay,false);renderList();renderChecks();renderBand();
+renderBoard();selectDay(curDay,false);renderList();renderChecks();renderBand();renderSync();
+if(!new URLSearchParams(location.search).has("nosync"))startLive();
 setInterval(()=>{renderBand();renderBoard()},30000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){renderBand();renderBoard()}});
 })();

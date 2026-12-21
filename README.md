@@ -45,6 +45,7 @@
 | `/inbox` | 推薦地點的收件匣 |
 | `/places`、`/removed` | agent 加進來的地點、被移除的地點 |
 | `/feedback` | 意見與 AI 的建議、Howard 的決定 |
+| `/hcmc/...` | 胡志明頁的行程、待辦勾選、愛心（見 `hcmc/CLAUDE.md`） |
 
 規則沒有放在這個 repo，要到 Firebase 主控台看。網頁上「只有 Howard 能同意執行」目前只是前端檢查，
 真正的限制要寫在 `/feedback` 的規則裡。
