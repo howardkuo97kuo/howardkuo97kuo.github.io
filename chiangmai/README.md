@@ -1,7 +1,7 @@
 # 清邁員旅地點庫
 
 2026/10/15–10/20 清邁員旅的候選地點、行程與已訂項目。
-網站：<https://howardkuo97kuo.github.io/Thailand-2026/>（GitHub Pages，直接發佈 `main` 分支）。
+網站：<https://howardkuo97kuo.github.io/chiangmai/>（GitHub Pages，直接發佈 `main` 分支）。
 
 沒有建置步驟：改完檔案、推上 `main` 就上線。
 
@@ -121,7 +121,7 @@ AI 憑自己的知識回答，並註明不是網站資料、可能不是最新�
 ## 本機預覽
 
 ```
-python -m http.server 8765
+python -m http.server 8765   # 在 repo 根目錄執行，打開 /chiangmai/
 ```
 
 開 <http://localhost:8765/>。Service worker 只在 https 註冊，所以本機不會有離線快取。「問 AI」在本機也能用，因為 Worker 允許這個來源。

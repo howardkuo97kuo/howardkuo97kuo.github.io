@@ -1,5 +1,5 @@
 // 把 Google 地點資料（評分、地址、營業時間、評論）更新進 Firebase /google/{pid}。
-// 由 .github/workflows/refresh-google.yml 每週執行，也可手動執行：
+// 由 .github/workflows/tw-refresh-google.yml 每週執行，也可手動執行：
 //   GOOGLE_PLACES_KEY=… FIREBASE_SECRET=… node tools/google-refresh.mjs [--limit N] [--offset N] [--dry]
 // 金鑰只從環境變數讀，不印出。資料庫網址讀自 data/config.json 的 firebase.dbUrl。
 // 格式與決定見 docs/SPEC.md「Google 資料」與 js/google.js 開頭。

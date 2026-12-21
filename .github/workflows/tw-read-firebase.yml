@@ -1,4 +1,4 @@
-name: read-firebase
+name: tw-read-firebase
 
 on:
   workflow_dispatch:
@@ -13,16 +13,20 @@ permissions:
   contents: write
 
 concurrency:
-  group: firebase-io
+  group: tw-firebase-io
+
+defaults:
+  run:
+    working-directory: taiwan
 
 jobs:
   read:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: 讀取 Firebase，存到 snapshot 分支的 live/
+      - name: 讀取 Firebase，存到 tw-snapshot 分支的 live/
         env:
-          FIREBASE_SECRET: ${{ secrets.FIREBASE_SECRET }}
+          FIREBASE_SECRET: ${{ secrets.TW_FIREBASE_SECRET }}
           INPUT_PATH: ${{ inputs.path }}
         run: |
           source scripts/fb-env.sh

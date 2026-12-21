@@ -214,5 +214,5 @@
 
 - [ ] **Step 3: 上線後在正式網址驗證**
 
-  在 `https://howardkuo97kuo.github.io/Thailand-2026/` 重跑 Task 3 Step 3 的前五列。提醒 Howard 到 Google AI Studio
+  在 `https://howardkuo97kuo.github.io/chiangmai/` 重跑 Task 3 Step 3 的前五列。提醒 Howard 到 Google AI Studio
   換一把新金鑰並更新 Cloudflare 的 Secret（舊的那把出現在對話紀錄裡）。

@@ -59,6 +59,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .strip{padding-top:env(safe-area-inset-top)}
 .strip .wrap{display:flex;justify-content:space-between;align-items:center;min-height:32px;padding-top:6px;padding-bottom:6px;gap:12px;white-space:nowrap}
 .strip b{color:var(--sign);font-weight:700}
+.strip a.home{color:var(--white);font-weight:700;text-decoration:none;display:inline-block;padding:6px 0;margin:-6px 0}
+.strip .wrap>span:first-child{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.strip-r{flex:none}
 .strip-r{display:flex;align-items:center;gap:10px}
 .sos-btn{display:inline-flex;align-items:center;gap:4px;border:0;background:var(--white);color:var(--ink);font:700 13px var(--sans);min-height:44px;margin:-6px 0;padding:0 10px}
 .sos-btn .icon{width:16px;height:16px}
@@ -286,7 +289,7 @@ dialog.taxi::backdrop{background:rgba(20,20,20,.6)}
   <symbol id="i-won" viewBox="0 0 24 24"><path d="M2.5 5h2.6l2.6 9.2L10.6 5h2.8l2.9 9.2L18.9 5h2.6l-4.2 14h-2.3L12 9.4 8.9 19H6.7z"/><rect x="1.5" y="9.2" width="21" height="1.8"/><rect x="1.5" y="12.6" width="21" height="1.8"/></symbol>
 </svg>
 
-<div class="strip"><div class="wrap"><span>首爾 <b>11/19–23</b></span><span class="strip-r"><span id="phase">—</span><button type="button" class="sos-btn" id="sosBtn"><svg class="icon"><use href="#i-phone"/></svg>緊急電話</button></span></div></div>
+<div class="strip"><div class="wrap"><span><a class="home" href="../">‹ 所有旅行</a> · 首爾 <b>11/19–23</b></span><span class="strip-r"><span id="phase">—</span><button type="button" class="sos-btn" id="sosBtn"><svg class="icon"><use href="#i-phone"/></svg>緊急電話</button></span></div></div>
 
 <header class="band" id="band">
   <div class="wrap">

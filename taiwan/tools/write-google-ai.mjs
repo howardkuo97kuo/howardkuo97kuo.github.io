@@ -1,4 +1,4 @@
-// 把 AI 整理的評語寫進 Firebase /google/{pid}/ai。由 .github/workflows/write-google-ai.yml 執行。
+// 把 AI 整理的評語寫進 Firebase /google/{pid}/ai。由 .github/workflows/tw-write-google-ai.yml 執行。
 // 輸入（環境變數 INPUT_PAYLOAD）：{ "<pid>": { "t": "一小段評語", "n": 整理自幾則評論 }, … }
 // 只允許 data/places.json 裡有的 pid；每筆最多 200 字；只寫 /google/{pid}/ai，不動其他欄位。
 import { readFileSync } from 'node:fs';

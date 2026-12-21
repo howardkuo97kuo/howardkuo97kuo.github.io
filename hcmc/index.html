@@ -58,7 +58,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media (max-width:420px){.strip .dates{display:none}}
 .strip .wrap>span:first-child{overflow:hidden;text-overflow:ellipsis;min-width:0}
 .strip-r{display:flex;align-items:center;gap:10px;flex:none}
-.strip a.home{color:var(--white);text-decoration:none;opacity:.85}
+.strip a.home{color:var(--white);font-weight:700;text-decoration:none;display:inline-block;padding:6px 0;margin:-6px 0}
 .sos-btn{display:inline-flex;align-items:center;gap:4px;border:0;background:var(--white);color:var(--ink);font:700 13px var(--sans);min-height:44px;margin:-6px 0;padding:0 10px}
 .sos-btn .icon{width:16px;height:16px}
 .sos-btn:active{background:var(--sign)}
@@ -334,7 +334,7 @@ dialog.who h2{margin:0 0 4px}
   <symbol id="i-lantern" viewBox="0 0 24 24"><path d="M11 1h2v2h2v2.2c3 1.1 5 3.8 5 6.8s-2 5.7-5 6.8V21h-2v2h-2v-2H9v-2.2C6 17.7 4 15 4 12s2-5.7 5-6.8V3h2V1zm1 6c-1.2 0-2 2.2-2 5s.8 5 2 5 2-2.2 2-5-.8-5-2-5z"/></symbol>
 </svg>
 
-<div class="strip"><div class="wrap"><span>胡志明 <b class="dates">1/15–1/18 · </b><span id="phase">—</span></span><span class="strip-r"><button type="button" class="sos-btn me-btn" id="meBtn">我是誰？</button><button type="button" class="sos-btn" id="sosBtn"><svg class="icon"><use href="#i-phone"/></svg>緊急電話</button></span></div></div>
+<div class="strip"><div class="wrap"><span><a class="home" href="../">‹ 所有旅行</a> · <span class="dates">胡志明 <b>1/15–1/18</b> · </span><span id="phase">—</span></span><span class="strip-r"><button type="button" class="sos-btn me-btn" id="meBtn">我是誰？</button><button type="button" class="sos-btn" id="sosBtn"><svg class="icon"><use href="#i-phone"/></svg>緊急電話</button></span></div></div>
 
 <header class="band" id="band">
   <div class="wrap">
@@ -475,7 +475,7 @@ dialog.who h2{margin:0 0 4px}
     <a href="tel:+886800085095"><b>+886 800 085 095</b><span>外交部旅外國人急難救助</span></a>
   </div>
   <p class="note" style="margin-top:12px">辦事處電話是 2026/12 在外交部領事事務局網站查到的，出發前可再確認。</p>
-  <p class="note"><a href="../">回清邁站</a></p>
+  <p class="note"><a href="../">‹ 所有旅行（清邁、首爾、台灣）</a></p>
 </section>
 </main>
 

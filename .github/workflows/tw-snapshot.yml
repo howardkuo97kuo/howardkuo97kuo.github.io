@@ -1,4 +1,4 @@
-name: snapshot
+name: tw-snapshot
 
 on:
   schedule:
@@ -9,16 +9,20 @@ permissions:
   contents: write
 
 concurrency:
-  group: firebase-io
+  group: tw-firebase-io
+
+defaults:
+  run:
+    working-directory: taiwan
 
 jobs:
   snapshot:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: 備份整個資料庫到 snapshot 分支
+      - name: 備份整個資料庫到 tw-snapshot 分支
         env:
-          FIREBASE_SECRET: ${{ secrets.FIREBASE_SECRET }}
+          FIREBASE_SECRET: ${{ secrets.TW_FIREBASE_SECRET }}
         run: |
           source scripts/fb-env.sh
           mkdir -p out/daily

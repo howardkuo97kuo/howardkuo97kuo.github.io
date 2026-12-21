@@ -1,4 +1,4 @@
-name: write-data
+name: tw-write-data
 
 on:
   workflow_dispatch:
@@ -20,7 +20,11 @@ permissions:
   contents: write
 
 concurrency:
-  group: firebase-io
+  group: tw-firebase-io
+
+defaults:
+  run:
+    working-directory: taiwan
 
 jobs:
   write:
@@ -29,7 +33,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: 寫前備份、比對時間戳、寫入、讀回確認
         env:
-          FIREBASE_SECRET: ${{ secrets.FIREBASE_SECRET }}
+          FIREBASE_SECRET: ${{ secrets.TW_FIREBASE_SECRET }}
           INPUT_PATH: ${{ inputs.path }}
           INPUT_EXPECT_TS: ${{ inputs.expect_ts }}
           INPUT_PAYLOAD: ${{ inputs.payload }}

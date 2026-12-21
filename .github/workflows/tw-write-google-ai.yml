@@ -1,4 +1,4 @@
-name: write-google-ai
+name: tw-write-google-ai
 
 # 把 AI 整理的評語寫進 Firebase /google/{pid}/ai（只寫這一個欄位）。
 # payload 範例：{"ChIJxxxx": {"t": "一小段評語", "n": 5}}；一次建議不超過 100 筆。
@@ -14,7 +14,11 @@ permissions:
   contents: read
 
 concurrency:
-  group: firebase-io
+  group: tw-firebase-io
+
+defaults:
+  run:
+    working-directory: taiwan
 
 jobs:
   write:
@@ -26,6 +30,6 @@ jobs:
           node-version: 22
       - name: 寫入 AI 評語
         env:
-          FIREBASE_SECRET: ${{ secrets.FIREBASE_SECRET }}
+          FIREBASE_SECRET: ${{ secrets.TW_FIREBASE_SECRET }}
           INPUT_PAYLOAD: ${{ inputs.payload }}
         run: node tools/write-google-ai.mjs

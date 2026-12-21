@@ -1,12 +1,18 @@
-name: ci
+name: tw-ci
 
 on:
   pull_request:
+    paths: ['taiwan/**', '.github/workflows/tw-*.yml']
   push:
     branches: [main]
+    paths: ['taiwan/**', '.github/workflows/tw-*.yml']
 
 permissions:
   contents: read
+
+defaults:
+  run:
+    working-directory: taiwan
 
 jobs:
   validate:

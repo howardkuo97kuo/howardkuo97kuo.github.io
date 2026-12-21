@@ -1,9 +1,10 @@
 # 清邁員旅地點庫：給 Claude 的工作說明
 
 清邁員旅的規劃與旅途中使用的網站，旅程 **2026/10/15–10/20**，使用者是 **Charlie、Howard（擁有者）、Lindsay**。
-網站：https://howardkuo97kuo.github.io/Thailand-2026/ ，GitHub Pages 直接發佈 `howardkuo97kuo/Thailand-2026` 的 `main`，推上去約一分鐘後上線。
+網站：https://howardkuo97kuo.github.io/chiangmai/ ，GitHub Pages 直接發佈 `howardkuo97kuo/howardkuo97kuo.github.io` 的 `main`，推上去約一分鐘後上線。
 
-> 胡志明行程（2027/1/15–1/18）放在 `hcmc/`，是獨立的單頁網站，說明在 `hcmc/CLAUDE.md`。
+> 2026/12/22 起所有旅行放在同一個 repo：清邁站在 `chiangmai/`（原本的 Thailand-2026 repo 根目錄），其他旅行見根目錄 `CLAUDE.md`。
+> 本檔與 `README.md`、`ARCHITECTURE.md` 說的檔案路徑都相對於 `chiangmai/`；workflow 在 repo 根目錄的 `.github/workflows/`。
 
 **先讀 `README.md`**（檔案、`places.json` 欄位、Firebase 路徑、問 AI 的 Cloudflare Worker、排程工具、本機預覽、`sw.js` 規則），
 再讀 **`ARCHITECTURE.md`**（程式怎麼分層、資料怎麼流動、已知限制）。本檔補充怎麼跟 Howard 合作，以及踩過的坑。
@@ -54,10 +55,10 @@
 - 讀：`.github/workflows/read-firebase.yml`（`path=plan` 或 `all`），結果放在 `snapshot` 分支的 `snapshot/<path>.json`。
 - 寫：`.github/workflows/write-plan.yml`，輸入 `date`（限 `2026-10-15` 到 `2026-10-20`）、`expect_ts`、`payload`。需要 repo secret `FIREBASE_SECRET`。
   它會比對 `expect_ts`、先備份到 `snapshot/backup/`、寫入後讀回比對。
-- 用 `gh api -X POST repos/howardkuo97kuo/Thailand-2026/actions/workflows/<檔名>/dispatches -f ref=main -f 'inputs[...]=...'` 觸發。
+- 用 `gh api -X POST repos/howardkuo97kuo/howardkuo97kuo.github.io/actions/workflows/<檔名>/dispatches -f ref=main -f 'inputs[...]=...'` 觸發。
   GraphQL 與 `gh run` 會被擋，用 REST；工作紀錄在被擋的主機上，失敗原因看 check-run 的 annotation。
 - 做法：重讀當天 → 組新內容（`ts` 用現在毫秒，保留 `done`）→ 觸發 → 輪詢 `workflows/write-plan.yml/runs?per_page=1` 直到完成 → 讀結果。
-- 若失去 repo 的 GitHub 權限，用 `add_repo`（owner `howardkuo97kuo`、repo `Thailand-2026`、`access:"push"`）重新加入。
+- 若失去 repo 的 GitHub 權限，用 `add_repo`（owner `howardkuo97kuo`、repo `howardkuo97kuo.github.io`、`access:"push"`）重新加入。
 
 ## 安全地修改
 - 用小的修補腳本替換精確字串，並斷言每一處的命中次數；然後把 `index.html` 最後一個 `<script>` 區塊取出存成暫存 `.mjs`，用 `node --check` 檢查。

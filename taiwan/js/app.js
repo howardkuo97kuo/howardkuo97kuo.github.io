@@ -113,6 +113,7 @@ function renderHeader() {
     ? ['is-offline', '離線', '目前連不上，顯示的是上次的標記'] : ['is-pending', '連線中', '正在連線'];
   $('tw-header').classList.toggle('is-prefs-open', prefsOpen);
   clear($('tw-header')).append(
+    h('a', { class: 'tw-home', href: '../', 'aria-label': '所有旅行' }, h('span', { 'aria-hidden': 'true' }, '‹ '), h('span', { class: 'tw-home-t' }, '所有旅行')),
     h('a', { class: 'tw-title', href: '#/' }, store.get('config')?.siteName ?? '胖寶寶台灣行'),
     h('span', { class: `tw-sync ${st[0]}`, title: st[2], role: 'status' },
       h('i', { class: 'tw-dot', 'aria-hidden': 'true' }), st[1]),

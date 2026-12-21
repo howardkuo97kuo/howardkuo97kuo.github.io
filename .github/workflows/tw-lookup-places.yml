@@ -1,4 +1,4 @@
-name: lookup-places
+name: tw-lookup-places
 
 on:
   workflow_dispatch:
@@ -19,6 +19,10 @@ permissions:
 concurrency:
   group: lookup-places
 
+defaults:
+  run:
+    working-directory: taiwan
+
 jobs:
   lookup:
     runs-on: ubuntu-latest
@@ -27,7 +31,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: 用 Places API 查地點，存到 snapshot 分支的 lookup/
+      - name: 用 Places API 查地點，存到 tw-snapshot 分支的 lookup/
         env:
           GOOGLE_PLACES_KEY: ${{ secrets.GOOGLE_PLACES_KEY }}
           INPUT_OFFSET: ${{ inputs.offset }}

@@ -19,7 +19,7 @@
    Firebase Realtime DB  ◄──────── GitHub Actions（read-firebase / write-data / snapshot）
                                            ▲                 │ 備份
                                            │                 ▼
-                              雲端的 Claude（GitHub API）   snapshot 分支（live/、backup/）
+                              雲端的 Claude（GitHub API）   tw-snapshot 分支（live/、backup/）
 ```
 
 ## 模組狀態
@@ -50,7 +50,7 @@
 | `data/places.json` | 唯一的地點來源 | A |
 | `data/geo/counties.json` | 22 縣市邊界（GeoJSON FeatureCollection，已簡化約 150 KB）；每個 feature 的 `properties.id` 對應 `regions.json` 的縣市 id，`n` 為縣市名；給首頁地圖點亮台灣用 | A |
 | `data/staging/import-list.json` | Google 清單匯入的暫存清單（店名、分類、備註、歇業狀態），查到座標前不進 `places.json` | A |
-| `tools/places-lookup.mjs`、`.github/workflows/lookup-places.yml` | 用 Places API 查暫存清單的座標、縣市、`pid`，結果存到 `snapshot` 分支的 `lookup/`；需 repo secret `GOOGLE_PLACES_KEY`（經總管同意，這兩檔歸 A） | A |
+| `tools/places-lookup.mjs`、`.github/workflows/tw-lookup-places.yml` | 用 Places API 查暫存清單的座標、縣市、`pid`，結果存到 `tw-snapshot` 分支的 `lookup/`；需 repo secret `GOOGLE_PLACES_KEY`（經總管同意，這兩檔歸 A） | A |
 | `js/map.js` | 首頁「環島郵路」：最上面一條「快速選擇」橫幅（顯示目前身分還有幾個地點沒表態，連到 `#/quick`；沒選身分時改成「選身分」），窄螢幕時地圖排在最前面；用 `data/geo/counties.json` 的真實縣市邊界畫成 SVG，橘線繞一圈串起各縣市，泡泡大小是地點數，去過的縣市蓋郵戳（紅雙圈、邊界塗色），金色小牌是雙人票數；選到縣市後下方出現 Leaflet 縣市地圖（個別地點）與篩選、列表；地圖只畫目前篩選出的地點並自動縮放，圖釘顏色：金＝兩人都想去、橘＝有人想去、紅＝去過、淺灰＝還沒標（左下有圖例），點圖釘出現 Google 風格資訊卡（照片、評分、營業狀態、今天時間、AI 評語、想去／詳情／Google 地圖）；全站捲離頂端後右下角有「回到頂端」按鈕（`app.js` 的 `mountToTop`）。只畫有 `ll` 的地點；沒有邊界檔時退回只畫泡泡 | D |
 | `js/places.js` | 地區頁 `#/r/<id>`（往下一層只列有地點的）、地點詳情 `#/p/<id>`；輸出 `findRegion`、`inRegion`、`countIn`、`placeCard`、`listView`（分類、標記、搜尋篩選，條件換頁保留）；Google 評分與營業時間在 `google.placesKey` 有填時即時查，只放 `sessionStorage`（30 分鐘內有效）；清單的「現在營業」篩選與評分排序只看已查過的地點，按「查詢這批」才替目前清單前 40 筆查（同時 4 個請求，控制 Places 費用） | D |
 | `js/marks.js` | `#/compare` 兩人對照四組（預設停在第一個有地點的分組）與點亮台灣；輸出 `markBar`（想去、去過、想再去、年月、星等、喜歡程度 `like`、好吃 `good`、雷點 `avoid`、備註 `note`，寫入走 `sync.setMark`）、`markCompare`（兩人並排顯示全部欄位）、`LIKES`／`likeOf`、`statusOf`、`litCounties`；地點卡片上顯示兩人的喜歡程度 | D |
@@ -64,15 +64,15 @@
 | `sw.js`、`manifest.webmanifest`、`img/icons/` | Service Worker：快取名 `tw-v2`（圖磚 `tw-tiles-v1`，最多 400 張）；同網域檔案網路優先（3 秒逾時退回快取），離線也能開；Leaflet、字型、OSM 圖磚先用快取再背景更新；Firebase 與 Places API 不攔截。`SHELL` 列出要預先快取的檔案，新增同網域檔案要加進去。manifest 與圖示供加到主畫面（`start_url` 與 `scope` 用相對路徑，Pages 子路徑也能用） | E |
 | `tools/inbox-to-list.mjs` | 把 `live/inbox.json` 的待處理項目轉成暫存清單（短網址會跟著轉址取店名；【修正】的不轉，列出給人工處理） | E |
 | `js/google.js` | Google 地點資料（預存版）：進站時從 Firebase `/google` 抓一次（讀進記憶體），提供 `googleOf(pid)`、`isOpenNow`（用預存的營業時段算）、`updatedLabel`、`staleDays`、`ago`；畫面一定要顯示「上次更新」，超過 10 天加警語 | D |
-| `tools/google-refresh.mjs`、`.github/workflows/refresh-google.yml` | 每週一凌晨（台北 03:00）也可手動：用伺服器端金鑰 `GOOGLE_PLACES_KEY` 向 Places API 查全部地點的評分、評論數、地址、營業時間、最多 5 則評論，PATCH 進 Firebase `/google/{pid}`；失敗的保留舊資料；需 secret `GOOGLE_PLACES_KEY`、`FIREBASE_SECRET` | E |
-| `tools/takeout-compare.mjs` | 比對 Google Takeout「已儲存」資料夾的清單與 `places.json`：網址裡的 `!1s0x…:0x…` 直接換算成 pid（不用名稱猜），已有的略過，台灣新地點寫進 `data/staging/takeout-new.json`；接著用 `lookup-places.yml`（暫存清單有 pid 就直接查詳細資料）與 `merge-places.mjs` 併入，標記用 `write-marks-batch.yml` | A／E |
-| `tools/write-google-ai.mjs`、`.github/workflows/write-google-ai.yml` | 把 AI 整理的一小段評語寫進 Firebase `/google/{pid}/ai`（`{t, n, at}`，只寫這個欄位、每筆最多 200 字、pid 必須在 `places.json`）；`refresh-google` 改成逐欄位更新，所以每週更新不會蓋掉評語；網站卡片只顯示這段評語，詳情頁另外直接展開 Google 實際評論 | E |
+| `tools/google-refresh.mjs`、`.github/workflows/tw-refresh-google.yml` | 每週一凌晨（台北 03:00）也可手動：用伺服器端金鑰 `GOOGLE_PLACES_KEY` 向 Places API 查全部地點的評分、評論數、地址、營業時間、最多 5 則評論，PATCH 進 Firebase `/google/{pid}`；失敗的保留舊資料；需 secret `GOOGLE_PLACES_KEY`、`TW_FIREBASE_SECRET` | E |
+| `tools/takeout-compare.mjs` | 比對 Google Takeout「已儲存」資料夾的清單與 `places.json`：網址裡的 `!1s0x…:0x…` 直接換算成 pid（不用名稱猜），已有的略過，台灣新地點寫進 `data/staging/takeout-new.json`；接著用 `tw-lookup-places.yml`（暫存清單有 pid 就直接查詳細資料）與 `merge-places.mjs` 併入，標記用 `tw-write-marks-batch.yml` | A／E |
+| `tools/write-google-ai.mjs`、`.github/workflows/tw-write-google-ai.yml` | 把 AI 整理的一小段評語寫進 Firebase `/google/{pid}/ai`（`{t, n, at}`，只寫這個欄位、每筆最多 200 字、pid 必須在 `places.json`）；`refresh-google` 改成逐欄位更新，所以每週更新不會蓋掉評語；網站卡片只顯示這段評語，詳情頁另外直接展開 Google 實際評論 | E |
 | `tools/merge-places.mjs` | 把 `lookup-places` 的結果併進 `data/places.json`（只收吻合的、pid 重複的略過、id 規則同 A），並印出要把收件匣標成 `done`／`dup` 的 id | E |
 | `css/inbox.css` | 收件匣的基本樣式（E 先放一份，只用 `tw-inbox-` class，C 可接手調整） | E（C 可改） |
 | `js/itinerary.js`、`data/itineraries/` | 行程顯示與行程資料 | F |
 | `scripts/validate.mjs` | 資料格式驗證（CI 守門員，契約檔） | B |
 | `scripts/mobile-check.js` | 手機寬度掃描：在網站頁面的瀏覽器主控台貼上執行，用 320／360／390／430px 的 iframe 檢查每個頁面有沒有橫向捲動或內容超出卡片；改卡片、頁首或手機版面後要跑一次 | B |
-| `scripts/fb-env.sh`、`scripts/snapshot-commit.sh` | workflow 共用：讀資料庫網址與密鑰、提交到 `snapshot` 分支 | B |
+| `scripts/fb-env.sh`、`scripts/snapshot-commit.sh` | workflow 共用：讀資料庫網址與密鑰、提交到 `tw-snapshot` 分支 | B |
 | `.github/workflows/` | `ci`、`read-firebase`、`write-data`、`snapshot` | B |
 | `firebase-rules.json` | Firebase 規則存檔（契約檔；需 Howard 手動貼到主控台） | B |
 | `docs/SPEC.md`、`docs/MODULES.md`、`CLAUDE.md`、`ARCHITECTURE.md` | 規格（契約）、模組介面、工作說明、本檔 | B |
@@ -112,7 +112,7 @@
 ### 新增與修正地點
 - 初次匯入：Google 地圖清單先放進 `data/staging/import-list.json`（只有店名、分類、備註、歇業標記），由 `lookup-places` 向 Places API 查出座標、縣市、`pid`（Google 查不到座標時才用 OSM 或手動），A 確認後轉成統一格式寫進 `places.json`；「去過」紀錄同樣由 A 轉入。
 - 之後新增：網站的收件匣把連結或店名寫到 Firebase `/inbox`。Claude 的處理流程（沒有新 workflow，沿用既有的）：
-  1. `read-firebase`（`inbox`）→ 從 `snapshot` 分支讀 `live/inbox.json`；
+  1. `read-firebase`（`inbox`）→ 從 `tw-snapshot` 分支讀 `live/inbox.json`；
   2. `node tools/inbox-to-list.mjs live/inbox.json data/staging/inbox-<日期>.json`，人工看過分類與店名；
   3. `lookup-places`（`list` 填該檔）查座標、縣市、`pid`；
   4. `node tools/merge-places.mjs <結果> <清單>` 併進 `places.json`，走 PR；
@@ -145,14 +145,14 @@
 
 | Workflow | 做什麼 |
 | --- | --- |
-| `read-firebase.yml` | 輸入 `path`（`marks`、`inbox`、`places`、`removed` 或 `all`），把資料放到 `snapshot` 分支的 `live/`，再從該分支讀回 |
-| `write-data.yml` | 輸入 `path`、`expect_ts`、`payload`。只允許約定好的路徑；先備份到 `snapshot` 分支的 `backup/`；現場 `ts` 與 `expect_ts` 不符就拒絕；寫完讀回比對 |
-| `write-marks-batch.yml` | 批次合併寫入 `/marks/{apong\|baobao}`（模組 A 匯入「去過」用）。輸入 `file`（`data/staging/*.json`）或 `payload`，形狀 `{apong:{placeId:mark}, baobao:{…}}`，加 `mode`：`skip`（預設，現場已有的 placeId 不動）或 `overwrite`。邏輯在 `scripts/write-marks-batch.sh`：先驗每筆欄位（同 `firebase-rules.json`），備份現場到 `snapshot` 分支的 `backup/`，PATCH，讀回確認寫入的與沒動的都正確 |
-| `lookup-places.yml` | 模組 A 的一次性匯入工具：用 Places API 查暫存清單的座標、縣市、`pid`，結果存到 `snapshot` 分支的 `lookup/`（需 repo secret `GOOGLE_PLACES_KEY`） |
-| `write-google-ai.yml` | 輸入 `payload`（`{pid: {t, n}}`），只寫 `/google/{pid}/ai` |
-| `refresh-google.yml` | 每週更新 Firebase `/google`（見 `tools/google-refresh.mjs`），可輸入 `limit`、`offset` 手動分批 |
-| `snapshot.yml` | 每天 03:17（台灣時間）把整個資料庫備份到 `snapshot` 分支，也可手動觸發 |
-| `ci.yml` | 每個 PR 與 `main` 推送：資料格式驗證、`node --check`、規則 JSON 檢查、shell 腳本語法 |
+| `tw-read-firebase.yml` | 輸入 `path`（`marks`、`inbox`、`places`、`removed` 或 `all`），把資料放到 `tw-snapshot` 分支的 `live/`，再從該分支讀回 |
+| `tw-write-data.yml` | 輸入 `path`、`expect_ts`、`payload`。只允許約定好的路徑；先備份到 `tw-snapshot` 分支的 `backup/`；現場 `ts` 與 `expect_ts` 不符就拒絕；寫完讀回比對 |
+| `tw-write-marks-batch.yml` | 批次合併寫入 `/marks/{apong\|baobao}`（模組 A 匯入「去過」用）。輸入 `file`（`data/staging/*.json`）或 `payload`，形狀 `{apong:{placeId:mark}, baobao:{…}}`，加 `mode`：`skip`（預設，現場已有的 placeId 不動）或 `overwrite`。邏輯在 `scripts/write-marks-batch.sh`：先驗每筆欄位（同 `firebase-rules.json`），備份現場到 `tw-snapshot` 分支的 `backup/`，PATCH，讀回確認寫入的與沒動的都正確 |
+| `tw-lookup-places.yml` | 模組 A 的一次性匯入工具：用 Places API 查暫存清單的座標、縣市、`pid`，結果存到 `tw-snapshot` 分支的 `lookup/`（需 repo secret `GOOGLE_PLACES_KEY`） |
+| `tw-write-google-ai.yml` | 輸入 `payload`（`{pid: {t, n}}`），只寫 `/google/{pid}/ai` |
+| `tw-refresh-google.yml` | 每週更新 Firebase `/google`（見 `tools/google-refresh.mjs`），可輸入 `limit`、`offset` 手動分批 |
+| `tw-snapshot.yml` | 每天 03:17（台灣時間）把整個資料庫備份到 `tw-snapshot` 分支，也可手動觸發 |
+| `tw-ci.yml` | 每個 PR 與 `main` 推送：資料格式驗證、`node --check`、規則 JSON 檢查、shell 腳本語法 |
 
 `read-firebase` 與 `write-data` 共用 `concurrency: firebase-io`，不會同時跑。
 
@@ -167,7 +167,7 @@
 | 項目 | 放哪裡 | 備註 |
 | --- | --- | --- |
 | Firebase 資料庫網址 | `data/config.json` 的 `firebase.dbUrl` | 公開 |
-| Firebase 密鑰 | GitHub Secret `FIREBASE_SECRET` | 由 Howard 自己放進 Settings；不 commit、不印出、不貼聊天 |
+| Firebase 密鑰 | GitHub Secret `TW_FIREBASE_SECRET` | 由 Howard 自己放進 Settings；不 commit、不印出、不貼聊天 |
 | Firebase 規則 | repo 的 `firebase-rules.json` 存檔，主控台才是生效的那份 | 改了要由 Howard 手動貼上 |
 | Google Places 金鑰（瀏覽器用） | `data/config.json` 的 `google.placesKey`（公開） | 靠 Google Cloud 限制 API 與來源網址保護；已填並運作（評分、營業時間、地點照片都用它）；建議在 Google Cloud 設每日配額與預算警示 |
 | Google Places 金鑰（伺服器端） | GitHub Secret `GOOGLE_PLACES_KEY` | 給 `lookup-places`（匯入）與 `refresh-google`（每週更新 Firebase `/google`）用；由 Howard 自己放進 Settings，不 commit、不印出、不貼聊天 |

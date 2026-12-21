@@ -1,4 +1,4 @@
-name: refresh-google
+name: tw-refresh-google
 
 # 每週一凌晨（台北 03:00）更新一次 Google 地點資料到 Firebase /google；也可手動觸發。
 # 需要 repo secret GOOGLE_PLACES_KEY（伺服器端金鑰）與 FIREBASE_SECRET。
@@ -20,7 +20,11 @@ permissions:
   contents: read
 
 concurrency:
-  group: firebase-io
+  group: tw-firebase-io
+
+defaults:
+  run:
+    working-directory: taiwan
 
 jobs:
   refresh:
@@ -33,7 +37,7 @@ jobs:
       - name: 更新 Google 地點資料
         env:
           GOOGLE_PLACES_KEY: ${{ secrets.GOOGLE_PLACES_KEY }}
-          FIREBASE_SECRET: ${{ secrets.FIREBASE_SECRET }}
+          FIREBASE_SECRET: ${{ secrets.TW_FIREBASE_SECRET }}
           INPUT_LIMIT: ${{ inputs.limit }}
           INPUT_OFFSET: ${{ inputs.offset }}
         run: |

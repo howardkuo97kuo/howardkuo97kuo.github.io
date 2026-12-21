@@ -1,6 +1,6 @@
 # 旅遊行程網站範本（放進新 repo 的 CLAUDE.md）
 
-從清邁員旅網站（howardkuo97kuo/Thailand-2026）整理而來。開新旅程時，把本檔複製成新 repo 的 `CLAUDE.md`，並填完第 1 節的欄位。凡是寫成 `{{欄位}}` 的地方都要換掉。
+從清邁員旅網站（howardkuo97kuo/howardkuo97kuo.github.io）整理而來。開新旅程時，把本檔複製成新 repo 的 `CLAUDE.md`，並填完第 1 節的欄位。凡是寫成 `{{欄位}}` 的地方都要換掉。
 
 ## 0. 給 Claude 的開場指令
 1. 先請使用者填第 1 節；缺的欄位用點選選擇題問，不要猜。
@@ -15,8 +15,8 @@
 | `{{START}}` / `{{END}}` | 日期 | 2026-10-15 到 2026-10-20 | |
 | `{{TZ}}` | 時區 | Asia/Bangkok | Asia/Taipei |
 | `{{TRAVELLERS}}` | 成員與擁有者 | Charlie、Howard（owner）、Lindsay | |
-| `{{REPO}}` | GitHub repo | howardkuo97kuo/Thailand-2026 | |
-| `{{SITE_URL}}` | Pages 網址 | https://howardkuo97kuo.github.io/Thailand-2026/ | |
+| `{{REPO}}` | GitHub repo | howardkuo97kuo/howardkuo97kuo.github.io | |
+| `{{SITE_URL}}` | Pages 網址 | https://howardkuo97kuo.github.io/chiangmai/ | |
 | `{{FB_DB}}` | Firebase 資料庫網址 | thailand-2026-7304d-default-rtdb… | 新建一個 |
 | `{{WORKER}}` | Cloudflare Worker 名稱與網址 | cnx-chat | |
 | `{{PREFIX}}` | 前綴，用於 localStorage 鍵與工具檔名 | cnx | |
