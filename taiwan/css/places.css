@@ -1,0 +1,230 @@
+/* 地點清單、車票、地區頁與地點詳情。模組 C。結構見 js/places.js。 */
+
+/* ── 篩選 ── */
+.tw-place-browser { margin-top: 8px; }
+.tw-place-filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+.tw-place-search, .tw-place-mark-filter { border: 2px solid var(--ink); background: var(--card); color: var(--ink); border-radius: var(--r-sm); padding: 6px 12px; min-height: 42px; }
+.tw-place-search { flex: 1 1 220px; max-width: 360px; }
+.tw-place-filter-cats { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.tw-place-chip { border: 2px solid var(--ink); background: color-mix(in srgb, var(--card) 88%, transparent); border-radius: 99px; padding: 1px 14px; min-height: 36px; font-size: 15px; transition: background .2s, color .2s; }
+.tw-place-chip.is-on { background: var(--ink); color: var(--paper); }
+.tw-place-count { margin: 0 0 12px; }
+.tw-place-list { max-width: 880px; }
+.tw-place-more { display: block; margin: 8px 0 0; border: 2px solid var(--ink); background: var(--card); border-radius: var(--r-sm); padding: 8px 26px; min-height: 44px; }
+
+/* ── 車票 ── */
+.tw-place-card { position: relative; display: grid; grid-template-columns: 84px minmax(0, 1fr) auto auto; background: var(--card); border: 2px solid var(--ink); border-radius: var(--r-md); margin: 0 0 16px; }
+.tw-place-card::before, .tw-place-card::after { content: ""; position: absolute; left: 73px; width: 22px; height: 22px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); }
+.tw-place-card::before { top: -12px; clip-path: inset(50% 0 0 0); }
+.tw-place-card::after { bottom: -12px; clip-path: inset(0 0 50% 0); }
+.tw-place-card.is-pair { border-color: var(--gold-ink); box-shadow: 0 0 0 3px var(--gold); }
+:root[data-theme="dark"] .tw-place-card.is-pair { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tw-place-card.is-pair { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold); } }
+.tw-place-stub { border-right: 2px dashed var(--muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 8px 4px; text-align: center; text-decoration: none; color: var(--ink); }
+.tw-place-c { font: 700 15px/1.2 var(--f-display); }
+.tw-place-z { font: 700 12px var(--f-num); color: var(--muted); letter-spacing: .06em; }
+.tw-place-mid { padding: 12px 16px; min-width: 0; }
+.tw-place-name { display: inline; font: 700 18px/1.4 var(--f-display); color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+.tw-place-name:hover { text-decoration: underline; text-decoration-color: var(--rail); text-underline-offset: 3px; }
+.tw-place-addr { color: var(--muted); font-size: 14px; line-height: 1.5; }
+.tw-place-ghost { margin-top: 6px; font-size: 13px; color: var(--muted); }
+.tw-place-pair { position: absolute; top: -13px; right: 22px; background: var(--gold); color: var(--gold-ink); font: 700 13px/1.6 var(--f-display); padding: 0 12px; border-radius: 4px; }
+.tw-place-pair.is-fresh { animation: tw-tab .5s cubic-bezier(.25, 1, .5, 1); }
+@keyframes tw-tab { from { transform: translateY(14px); opacity: 0; } }
+
+@media (max-width: 640px) {
+  .tw-place-card { grid-template-columns: 62px minmax(0, 1fr); }
+  .tw-place-card::before, .tw-place-card::after { left: 51px; }
+}
+
+/* ── 地區頁與詳情 ── */
+.tw-place-view { max-width: 880px; }
+.tw-place-view h1 { margin: 6px 0 4px; font-size: clamp(26px, 4vw, 38px); }
+.tw-place-crumbs { font-size: 14px; color: var(--muted); }
+.tw-place-crumbs a { color: var(--blue); }
+.tw-place-kids { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 6px; }
+.tw-place-kid { border: 2px solid var(--ink); background: color-mix(in srgb, var(--card) 90%, transparent); border-radius: var(--r-sm); padding: 4px 14px; color: var(--ink); text-decoration: none; min-height: 40px; display: inline-flex; align-items: center; }
+.tw-place-kid:hover { border-color: var(--rail); }
+.tw-place-cats { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.tw-place-cat { background: var(--ink); color: var(--paper); border-radius: 99px; padding: 0 12px; font-size: 14px; }
+.tw-place-status { color: var(--stamp); font-weight: 700; }
+.tw-place-note { background: color-mix(in srgb, var(--gold) 26%, var(--card)); border-radius: var(--r-sm); padding: 8px 12px; }
+.tw-place-links a { color: var(--blue); }
+.tw-place-live { margin-top: 18px; padding: 14px 16px; border: 2px dashed var(--line); border-radius: var(--r-md); background: color-mix(in srgb, var(--card) 80%, transparent); }
+.tw-place-live h2 { margin: 0 0 6px; font-size: 20px; }
+.tw-place-hours { margin: 6px 0; padding-left: 20px; color: var(--muted); font-size: 14px; }
+.tw-place-live:empty { display: none; }
+.tw-place-h2 { margin: 18px 0 6px; font-size: 20px; }
+
+.tw-place-likes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.tw-place-like { font-size: 13px; border-radius: 99px; padding: 0 8px; background: var(--card); border: 1.5px solid var(--line); }
+.tw-place-like.is-love { border-color: var(--stamp); }
+.tw-place-like.is-meh { color: var(--muted); }
+
+/* ── Google 即時資料：評分、地址、營業時間、評論 ── */
+.tw-place-live { margin-top: 22px; padding: 16px 18px 18px; border: 2px solid var(--ink); border-radius: var(--r-md); background: color-mix(in srgb, var(--card) 88%, transparent); }
+.tw-place-live > h2 { margin: 0 0 12px; font-size: 22px; }
+.tw-live-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+.tw-live-card { background: var(--card); border: 2px solid var(--line); border-radius: var(--r-md); padding: 12px 14px; }
+.tw-live-card h3 { margin: 0 0 6px; font-size: 16px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.tw-live-card p { margin: 4px 0; overflow-wrap: anywhere; }
+.tw-live-rating { display: flex; align-items: center; gap: 14px; }
+.tw-live-big { font: 700 52px/1 var(--f-num); }
+.tw-live-stars { color: var(--rail-ink); letter-spacing: 2px; white-space: nowrap; }
+.tw-live-open { font: 400 13px var(--f-body); border-radius: 99px; padding: 0 10px; background: var(--line); color: var(--ink); }
+.tw-live-open.is-open { background: var(--ok); color: #fff; }
+.tw-live-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.tw-live-copy, .tw-live-link { border: 0; background: none; color: var(--blue); text-decoration: underline; padding: 2px 0; min-height: 32px; }
+.tw-place-hours { list-style: none; padding: 0; margin: 4px 0 0; font-size: 14px; }
+.tw-place-hours li { padding: 2px 6px; border-radius: 4px; }
+.tw-place-hours li.is-today { background: color-mix(in srgb, var(--gold) 38%, transparent); color: var(--ink); font-weight: 700; }
+.tw-live-h3 { margin: 18px 0 8px; font-size: 18px; }
+.tw-reviews { display: grid; gap: 10px; }
+.tw-review { background: var(--card); border: 2px solid var(--line); border-radius: var(--r-md); padding: 10px 14px; }
+.tw-review header { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.tw-review-by { font-weight: 700; color: var(--ink); }
+.tw-review-text { margin: 6px 0 2px; overflow-wrap: anywhere; white-space: pre-line; }
+.tw-review-text.is-clamped { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.tw-review-orig { margin: 4px 0; color: var(--muted); font-size: 14px; white-space: pre-line; overflow-wrap: anywhere; }
+.tw-review-acts { display: flex; gap: 14px; }
+
+/* ── 卡片：照片放大成一整排、Google 資料點開看 ── */
+.tw-place-media { grid-column: 2 / -1; padding: 0 16px 12px; }
+.tw-place-media .tw-thumbs { float: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.tw-place-card .tw-place-media .tw-thumbs .tw-thumb, .tw-place-card .tw-place-media .tw-thumbs .tw-thumb:nth-child(n+3) { display: grid; width: 100%; height: auto; aspect-ratio: 4 / 3; float: none; margin: 0; }
+@media (max-width: 640px) {
+  .tw-place-media { grid-column: 1 / -1; padding: 0 12px 10px; }
+  .tw-place-media .tw-thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tw-place-card .tw-place-media .tw-thumbs .tw-thumb:nth-child(n+3) { display: none; }
+}
+
+/* ── 卡片上直接顯示的 Google 資料 ── */
+.tw-place-g { grid-column: 1 / -1; border-top: 2px dashed var(--line); padding: 12px 16px 14px; min-width: 0; }
+.tw-place-g .tw-live-grid { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.tw-place-g .tw-live-h3 { margin-top: 12px; }
+.tw-gd-updated { margin: 10px 0 2px; font-size: 13px; color: var(--muted); }
+.tw-gd-updated.is-stale { color: var(--stamp); font-weight: 700; }
+.tw-review-more { margin-top: 8px; }
+.tw-review-more > summary { cursor: pointer; color: var(--blue); text-decoration: underline; text-underline-offset: 3px; min-height: 36px; display: flex; align-items: center; }
+.tw-review-more > .tw-review { margin-top: 8px; }
+@media (max-width: 640px) { .tw-place-g { padding: 10px 12px 12px; } }
+
+.tw-live-warn { margin: 0 0 10px; padding: 6px 12px; border-radius: var(--r-sm); background: var(--stamp-soft); color: var(--stamp); font-weight: 700; }
+
+/* ── 米其林標示：星星與必比登用官方色，圖形用遮罩上色，深色模式自動變亮 ── */
+.tw-mich { --mich: #ba0b2f; display: flex; width: fit-content; align-items: center; gap: 6px; margin: 4px 0 2px; padding: 1px 12px 1px 8px; border-radius: 99px; background: color-mix(in srgb, var(--mich) 9%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--mich) 55%, transparent); color: var(--mich); font-weight: 700; font-size: 14px; line-height: 1.7; white-space: nowrap; }
+:root[data-theme="dark"] .tw-mich { --mich: #ff7a8e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tw-mich { --mich: #ff7a8e; } }
+.tw-mich-ico { display: inline-block; flex: none; width: 18px; height: 18px; background: var(--mich); -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; margin-right: -3px; }
+.tw-mich-ico.is-star { -webkit-mask-image: url(../img/michelin/star.svg); mask-image: url(../img/michelin/star.svg); }
+.tw-mich-ico.is-bib { width: 24px; -webkit-mask-image: url(../img/michelin/bib.svg); mask-image: url(../img/michelin/bib.svg); margin-right: 0; }
+.tw-mich-t { margin-left: 6px; }
+.tw-place-cats + .tw-mich { margin-bottom: 8px; }
+
+/* ── AI 評語：卡片只放這一小段 ── */
+.tw-ai { margin-top: 12px; padding: 10px 14px; border-radius: var(--r-md); background: color-mix(in srgb, var(--blue) 8%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--blue) 30%, transparent); }
+.tw-ai-tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 0 8px; border-radius: 99px; background: var(--blue); color: var(--paper); margin-bottom: 4px; }
+.tw-ai-text { margin: 2px 0 4px; line-height: 1.7; overflow-wrap: anywhere; }
+.tw-ai .tw-hint { margin: 0; }
+.tw-review-original { margin-top: 12px; }
+
+/* ── 卡片精簡：第一層一行、其餘點「更多資訊」展開 ── */
+.tw-live-sum { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-bottom: 8px; }
+.tw-live-sum-n { font: 700 24px/1 var(--f-num); }
+.tw-place-g .tw-ai.is-clamp .tw-ai-text { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tw-place-g .tw-ai.is-clamp .tw-hint { display: none; }
+.tw-live-toggle { display: block; margin-top: 4px; }
+.tw-live-more { margin-top: 8px; }
+.tw-live-more[hidden] { display: none; }
+.tw-place-g { padding: 10px 16px 12px; }
+
+/* ── 卡片緊湊版型：左圖右文 ──
+   電腦單欄：車票 ｜ 照片 ｜ 資訊 ｜ 想去 ｜ 去過；窄螢幕與雙欄：照片在左、資訊在右，標記按鈕在下一列 */
+.tw-place-card { grid-template-columns: 84px minmax(0, 1fr) auto auto; grid-template-areas: "stub mid want stamp" "g g g g"; }
+.tw-place-card.has-media { grid-template-columns: 84px 148px minmax(0, 1fr) auto auto; grid-template-areas: "stub media mid want stamp" "g g g g g"; }
+.tw-place-card .tw-place-stub { grid-area: stub; }
+.tw-place-card .tw-place-media { grid-area: media; padding: 12px 0 12px 12px; }
+.tw-place-card .tw-place-mid { grid-area: mid; }
+.tw-place-card .tw-mark-want { grid-area: want; }
+.tw-place-card .tw-mark-stampzone { grid-area: stamp; }
+.tw-place-card .tw-place-g { grid-area: g; }
+.tw-place-card .tw-place-media .tw-gallery { height: 100%; min-height: 124px; }
+.tw-place-card .tw-gallery.is-card .tw-gallery-track, .tw-place-card .tw-gallery.is-card .tw-gallery-item, .tw-place-card .tw-gallery.is-card .tw-gallery-empty { height: 100%; min-height: 124px; aspect-ratio: auto; }
+.tw-place-card .tw-gallery.is-card .tw-gallery-item figcaption { font-size: 10px; padding: 8px 6px 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tw-place-card .tw-gallery.is-card .tw-gallery-nav { width: 26px; height: 26px; font-size: 16px; }
+.tw-place-card .tw-gallery.is-card .tw-gallery-dots { top: 5px; gap: 3px; }
+.tw-place-card .tw-gallery.is-card .tw-gallery-dots i { width: 5px; height: 5px; }
+@media (max-width: 899px) {
+  .tw-place-card { grid-template-columns: 62px minmax(0, 1fr) auto; grid-template-areas: "stub mid mid" "g g g" "want want stamp"; }
+  .tw-place-card.has-media { grid-template-columns: 62px 112px minmax(0, 1fr) auto; grid-template-areas: "stub media mid mid" "g g g g" "want want want stamp"; }
+  .tw-place-card::before, .tw-place-card::after { left: 51px; }
+  .tw-place-card .tw-place-media { padding: 10px 0 10px 10px; }
+  .tw-place-card .tw-place-mid { padding: 10px 12px; }
+  .tw-place-card .tw-mark-want { flex-direction: row; justify-content: space-between; border-top: 2px dashed var(--line); padding: 6px 14px; }
+  .tw-place-card .tw-mark-stampzone { width: auto; flex-direction: row; gap: 8px; border-left: 2px dashed var(--line); border-top: 2px dashed var(--line); padding: 6px 12px; }
+  .tw-place-card .tw-mark-stamp, .tw-place-card .tw-mark-stamp-empty { width: 56px; height: 56px; }
+}
+/* ── 電腦版：表格列（想去 ｜ 照片 ｜ 名稱 ｜ 評分與評語 ｜ 去過） ── */
+.tw-place-sub { font-size: 13px; color: var(--muted); margin: 2px 0; }
+.tw-place-thead { display: none; }
+@media (min-width: 900px) {
+  .tw-place-list { max-width: 1280px; }
+  .tw-place-thead, .tw-place-card, .tw-place-card.has-media { grid-template-columns: 150px 250px minmax(0, 1fr) minmax(0, 1fr) 272px; }
+  .tw-place-thead { display: grid; padding: 0 0 6px; font: 700 13px var(--f-body); color: var(--muted); border-bottom: 2px solid var(--ink); margin-bottom: 12px; }
+  .tw-place-thead span { padding: 0 12px; }
+  .tw-place-thead span:first-child { text-align: center; }
+  .tw-place-card, .tw-place-card.has-media { grid-template-areas: "want media mid g stamp"; margin-bottom: 12px; }
+  .tw-place-card::before, .tw-place-card::after, .tw-place-card .tw-place-stub { display: none; }
+  .tw-place-card .tw-mark-want { border-right: 2px dashed var(--line); padding: 10px 8px; }
+  .tw-place-card .tw-place-media { padding: 12px 12px 12px 12px; }
+  .tw-place-card .tw-place-media .tw-gallery, .tw-place-card .tw-gallery.is-card .tw-gallery-track, .tw-place-card .tw-gallery.is-card .tw-gallery-item, .tw-place-card .tw-gallery.is-card .tw-gallery-empty { height: 172px; min-height: 0; }
+  .tw-place-card .tw-gallery.is-card .tw-gallery-nav { width: 30px; height: 30px; font-size: 18px; }
+  .tw-place-card .tw-place-mid { padding: 12px 14px; }
+  .tw-place-card .tw-place-g { border-top: 0; border-left: 2px dashed var(--line); padding: 12px 16px; }
+  .tw-place-card .tw-mark-stampzone { width: auto; border-left: 2px dashed var(--line); padding: 8px; }
+  .tw-place-card .tw-place-pair { top: -11px; left: 140px; right: auto; }
+}
+.tw-place-sumslot { margin: 6px 0 2px; }
+.tw-place-sumslot .tw-live-sum { margin-bottom: 4px; }
+@media (min-width: 900px) {
+  .tw-place-card .tw-mark-want { padding: 10px 4px; }
+  .tw-place-card .tw-place-g { display: flex; flex-direction: column; justify-content: center; }
+}
+
+/* 分類：加粗色條＋頂端小圖示標籤（電腦表格列） */
+.tw-place-tab { display: none; }
+@media (min-width: 900px) {
+  .tw-place-card .tw-place-tab { display: grid; place-items: center; position: absolute; left: -2px; top: 14px; width: 40px; height: 32px; background: var(--tk, var(--ink)); color: #fff; border-radius: 0 10px 10px 0; box-shadow: 0 2px 4px #0004; z-index: 3; }
+  .tw-place-card .tw-place-tab .tw-ico { width: 20px; height: 20px; color: #fff; margin: 0; }
+  .tw-place-card .tw-mark-want { padding-left: 22px; }
+}
+
+/* 列高加大：郵票、車票各自有空間 */
+@media (min-width: 900px) {
+  .tw-place-card { min-height: 236px; }
+  .tw-place-card .tw-mark-want { align-items: center; justify-content: center; gap: 4px; }
+  .tw-place-card .tw-mark-wrow { flex-direction: column; align-items: center; gap: 2px; }
+  .tw-place-card .tw-mark-wb { flex-direction: column; align-items: center; font-size: 12px; }
+  .tw-place-card .tw-place-media .tw-gallery, .tw-place-card .tw-gallery.is-card .tw-gallery-track, .tw-place-card .tw-gallery.is-card .tw-gallery-item, .tw-place-card .tw-gallery.is-card .tw-gallery-empty { height: 196px; }
+}
+@media (max-width: 899px) {
+  .tw-place-card .tw-mark-want { flex-wrap: wrap; gap: 4px 10px; }
+  .tw-place-card .tw-mark-skip { white-space: nowrap; }
+  .tw-place-card .tw-mark-again { white-space: nowrap; }
+}
+
+/* ── 手機：底部「想去／郵票車票」各佔一列，欄位不被內容撐開；窄螢幕照片置頂 ── */
+@media (max-width: 899px) {
+  .tw-place-card { grid-template-columns: 62px minmax(0, 1fr); grid-template-areas: "stub mid" "g g" "want want" "stamp stamp"; }
+  .tw-place-card.has-media { grid-template-columns: 62px 112px minmax(0, 1fr); grid-template-areas: "stub media mid" "g g g" "want want want" "stamp stamp stamp"; }
+  .tw-place-card .tw-mark-stampzone { border-left: 0; flex-wrap: wrap; justify-content: center; min-width: 0; }
+  .tw-place-card .tw-mark-stamp, .tw-place-card .tw-mark-stamp-empty { max-width: 100%; }
+  .tw-place-card .tw-place-mid, .tw-place-card .tw-place-g { overflow-wrap: anywhere; }
+  .tw-mich { max-width: 100%; flex-wrap: wrap; }
+}
+@media (max-width: 420px) {
+  .tw-place-card.has-media { grid-template-columns: 62px minmax(0, 1fr); grid-template-areas: "stub media" "stub mid" "g g" "want want" "stamp stamp"; }
+  .tw-place-card.has-media .tw-place-media { padding: 10px 12px 0 10px; }
+  .tw-place-card.has-media .tw-place-media .tw-gallery { height: 170px; }
+}
+
