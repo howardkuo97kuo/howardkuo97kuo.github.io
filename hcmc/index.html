@@ -55,7 +55,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .strip{background:var(--red);color:var(--white);font-size:13px;padding-top:env(safe-area-inset-top)}
 .strip .wrap{display:flex;justify-content:space-between;align-items:center;min-height:32px;padding-top:6px;padding-bottom:6px;gap:12px;white-space:nowrap}
 .strip b{color:#FFD36B;font-weight:700}
-.strip-r{display:flex;align-items:center;gap:10px}
+.strip .wrap>span:first-child{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.strip-r{display:flex;align-items:center;gap:10px;flex:none}
 .strip a.home{color:var(--white);text-decoration:none;opacity:.85}
 .sos-btn{display:inline-flex;align-items:center;gap:4px;border:0;background:var(--white);color:var(--ink);font:700 13px var(--sans);min-height:44px;margin:-6px 0;padding:0 10px}
 .sos-btn .icon{width:16px;height:16px}
@@ -640,7 +641,7 @@ function renderBand(){
     lastKey=key;
   }
   const start=new Date("2027-01-15T07:45+08:00"),end=new Date("2027-01-18T18:00+08:00");
-  $("#phase").textContent=n<start?fmtDur(start-n).replace("後","後出發"):n<end?"旅行中 · 第 "+(hcmDate(n)-14)+" 天":"已回國";
+  $("#phase").textContent=n<start?(start-n>864e5?"還有 "+Math.floor((start-n)/864e5)+" 天":fmtDur(start-n).replace("後","後出發")):n<end?"旅行中 · 第 "+(hcmDate(n)-14)+" 天":"已回國";
 }
 const bandEl=$("#band");let ticking=false;
 window.addEventListener("scroll",()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{bandEl.classList.toggle("compact",window.scrollY>160);ticking=false})},{passive:true});
