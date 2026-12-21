@@ -1,6 +1,7 @@
 // Offline support: the page, its libraries and the last-seen data (itinerary, hearts, comments, photos, map tiles)
 // are kept on the device, so the site still opens where Chiang Mai reception is poor. Fresh data always wins online.
 const V = "cnx-v3";
+// Caches starting with "hcmc-" belong to the Ho Chi Minh page's own worker (hcmc/sw.js): leave them alone.
 const WAIT = 2500;   // on a weak signal, how long the page waits for the network before showing the saved copy
 const SHELL = ["./", "index.html", "places.json", "michelin-bib.svg", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-180.png"];
 const LIMITS = { "cnx-photos": 400, "cnx-tiles": 600 };
@@ -10,7 +11,7 @@ self.addEventListener("install", e => {
 });
 self.addEventListener("activate", e => {
   const keep = new Set([V, "cnx-data", "cnx-lib", "cnx-photos", "cnx-tiles"]);
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => !keep.has(k)).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => !keep.has(k) && !k.startsWith("hcmc-")).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 async function trim(name) {

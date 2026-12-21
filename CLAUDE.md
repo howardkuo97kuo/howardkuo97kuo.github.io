@@ -3,6 +3,8 @@
 清邁員旅的規劃與旅途中使用的網站，旅程 **2026/10/15–10/20**，使用者是 **Charlie、Howard（擁有者）、Lindsay**。
 網站：https://howardkuo97kuo.github.io/Thailand-2026/ ，GitHub Pages 直接發佈 `howardkuo97kuo/Thailand-2026` 的 `main`，推上去約一分鐘後上線。
 
+> 胡志明行程（2027/1/15–1/18）放在 `hcmc/`，是獨立的單頁網站，說明在 `hcmc/CLAUDE.md`。
+
 **先讀 `README.md`**（檔案、`places.json` 欄位、Firebase 路徑、問 AI 的 Cloudflare Worker、排程工具、本機預覽、`sw.js` 規則），
 再讀 **`ARCHITECTURE.md`**（程式怎麼分層、資料怎麼流動、已知限制）。本檔補充怎麼跟 Howard 合作，以及踩過的坑。
 
