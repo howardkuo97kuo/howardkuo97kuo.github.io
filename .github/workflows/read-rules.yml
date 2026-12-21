@@ -19,8 +19,12 @@ jobs:
           FB_SECRET=$(printf %s "$FB_SECRET" | tr -d '[:space:]')
           [ -n "$FB_SECRET" ] || { echo "::error::FIREBASE_SECRET is not set"; exit 1; }
           git clone -q --branch snapshot --depth 1 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" s 2>/dev/null || { git init -q s && git -C s checkout -q -b snapshot; }
-          CODE=$(curl -sS "$DB/.settings/rules.json?auth=$FB_SECRET" -o s/rules.json -w '%{http_code}')
-          [ "$CODE" = 200 ] || { echo "::error::rules read failed HTTP $CODE"; rm -f s/rules.json; exit 1; }
+          CODE=$(curl -sS "$DB/.settings/rules.json?auth=$FB_SECRET" -o s/rules.json -w '%{http_code}' || true)
+          if [ "$CODE" != 200 ]; then
+            AUTH=$(curl -sS "$DB/plan/2026-10-15/ts.json?auth=$FB_SECRET" -o auth.out -w '%{http_code}' || true)
+            echo "::error::rules read failed HTTP $CODE: $(head -c 120 s/rules.json | tr -d '\n') / secret check on /plan: HTTP $AUTH $(head -c 80 auth.out | tr -d '\n')"
+            rm -f s/rules.json; exit 1
+          fi
           cd s
           git -c user.name=github-actions -c user.email=actions@github.com add -A
           git -c user.name=github-actions -c user.email=actions@github.com commit -qm "snapshot rules" || true
