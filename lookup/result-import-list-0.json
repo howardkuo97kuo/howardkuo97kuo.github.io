@@ -1,0 +1,30 @@
+[
+ {
+  "i": 0,
+  "n": "文德海鮮羹",
+  "c": "美食",
+  "match": {
+   "pid": "ChIJOfSgaCStQjQRzoo7SE_kLiQ",
+   "name": "文德海鮮羹",
+   "addr": "114臺北市內湖區瑞陽里文德路22巷29弄1號",
+   "ll": [
+    25.0764526,
+    121.58026509999999
+   ],
+   "business": "OPERATIONAL",
+   "gurl": "https://maps.google.com/?cid=2607272263459506894&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "county": "台北市",
+   "region": "north-taipei",
+   "types": [
+    "supplier",
+    "store",
+    "point_of_interest",
+    "manufacturer",
+    "establishment"
+   ],
+   "primary": "store"
+  },
+  "alts": [],
+  "ok": true
+ }
+]
