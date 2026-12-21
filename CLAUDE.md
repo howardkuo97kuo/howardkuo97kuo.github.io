@@ -8,7 +8,7 @@ Howard 所有旅行網站放在這一個 repo，GitHub Pages 發佈 `main` 到 h
 | `/`（`index.html`） | 總首頁：每趟旅行一張卡片，依「旅行中／接下來／隨時／去過的」排列 | 新增旅行就在 `TRIPS` 加一筆 |
 | `chiangmai/` | 清邁員旅 2026/10/15–10/20（Charlie、Howard、Lindsay） | `chiangmai/CLAUDE.md` |
 | `seoul/` | 首爾 2026/11/19–11/23（跟同學） | 單頁 PWA，資料都在 `seoul/index.html` |
-| `hcmc/` | 胡志明 2027/1/15–1/18（Howard 和寶寶） | `hcmc/CLAUDE.md` |
+| `hcmc/` | 胡志明 2027/1/15–1/18（阿胖和寶寶） | `hcmc/CLAUDE.md` |
 | `taiwan/` | 胖寶寶台灣行，全台地點庫（阿胖和寶寶） | `taiwan/CLAUDE.md`、`taiwan/docs/SPEC.md` |
 
 ## 跟 Howard 合作（全部旅行共用）
@@ -27,8 +27,8 @@ Howard 所有旅行網站放在這一個 repo，GitHub Pages 發佈 `main` 到 h
 ## Workflow 與密鑰（repo 根目錄 `.github/workflows/`）
 | 檔案 | 屬於 | 密鑰 | 寫到的分支 |
 |---|---|---|---|
-| `read-firebase.yml`、`write-plan.yml`（檔名不要改） | 清邁（Firebase `thailand-2026-7304d`，胡志明也在這個資料庫的 `/hcmc`） | `FIREBASE_SECRET` | `snapshot` |
-| `tw-*.yml`（`working-directory: taiwan`） | 台灣（Firebase `taiwan-trips`） | `TW_FIREBASE_SECRET`、`GOOGLE_PLACES_KEY` | `tw-snapshot` |
+| `read-firebase.yml`、`write-plan.yml`（檔名不要改） | 清邁（Firebase `thailand-2026-7304d`） | `FIREBASE_SECRET` | `snapshot` |
+| `tw-*.yml`（`working-directory: taiwan`） | 台灣（Firebase `taiwan-trips`；胡志明的同步資料也在這個資料庫的 `/trips/hcmc`，規則在 `taiwan/firebase-rules.json`） | `TW_FIREBASE_SECRET`、`GOOGLE_PLACES_KEY` | `tw-snapshot` |
 
 ## 本機預覽
 在 repo 根目錄執行 `python -m http.server 8765`，打開 http://localhost:8765/ 。

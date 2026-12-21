@@ -14,15 +14,15 @@ Howard 和女朋友的胡志明四天三夜，旅程 **2027/1/15（五）–1/18
 - localStorage 鍵都以 `hcm-` 開頭（`hcm-me` 我是誰、`hcm-live` 上次同步的資料、勾選、選的日期、匯率、固定的下一站）。
 
 ## 共用資料（Firebase）
-- 跟清邁站同一個 Realtime Database，全部放在 `/hcmc` 底下，網頁一條 `EventSource` 串流讀整個 `/hcmc`。
-  - `/hcmc/plan/{2027-01-15..18}` = `{stops:[{id,hm,tz?,i,n,vn,go,body,q,opt?,lock?}],by,ts}`；有這筆就取代 `DAYS` 裡那天的預設行程，刪掉就回到預設。
-  - `/hcmc/checks/{id}` = true/false（待辦勾選；沒有的項目用各自手機的勾選或 `PRESET_DONE`）。
-  - `/hcmc/hearts/{howard|baobao}/{placeKey}` = true（`placeKey` 是地點名稱 `n` 的雜湊，**改地點名稱會讓愛心不見**）。
-- `PEOPLE` 的鍵 `howard`、`baobao`（顯示「寶寶」）是 Firebase 路徑，不要改。
+- 跟**台灣站**同一個 Realtime Database（`taiwan-trips`，Howard 2026/12/22 決定），全部放在 `/trips/hcmc` 底下，網頁一條 `EventSource` 串流讀整個 `/trips/hcmc`。
+  規則寫在 `taiwan/firebase-rules.json`（`trips.hcmc`），改了要請 Howard 把整份貼到台灣專案的主控台。台灣站每天的 `tw-snapshot` 備份也會包含這些資料。
+  - `/trips/hcmc/plan/{2027-01-15..18}` = `{stops:[{id,hm,tz?,i,n,vn,go,body,q,opt?,lock?}],by,ts}`；有這筆就取代 `DAYS` 裡那天的預設行程，刪掉就回到預設。
+  - `/trips/hcmc/checks/{id}` = true/false（待辦勾選；沒有的項目用各自手機的勾選或 `PRESET_DONE`）。
+  - `/trips/hcmc/hearts/{apong|baobao}/{placeKey}` = true（`placeKey` 是地點名稱 `n` 的雜湊，**改地點名稱會讓愛心不見**）。
+- `PEOPLE` 的鍵 `apong`（阿胖）、`baobao`（寶寶）跟台灣站相同，是 Firebase 路徑，不要改。沒選過的手機會沿用台灣站選的身分（localStorage `twWho`）。
 - 存行程前會重讀那天：對方在你編輯時存過，就顯示「看對方的版本／用我的覆蓋」，不會直接蓋掉。每次存檔與「改回預設」都有 8 秒內可按的「復原」。
 - 規則沒開時網頁顯示「同步還沒開通」，勾選只存在手機，行程與愛心存不了。
 - 測試時不要寫真資料：先換掉 `window.fetch` 與 `window.EventSource`，再用 `document.open()/write()` 重新載入頁面（2026/12/22 這樣測過編輯、衝突、復原、愛心、勾選）。
-- 規則只在 Firebase 主控台。用 `FIREBASE_SECRET` 讀 `/.settings/rules.json` 會被拒（403，2026/12/22 試過），要 Howard 從主控台複製目前規則。
 
 ## 離線
 - `hcmc/sw.js` 的範圍只有 `hcmc/`，快取名 `hcmc-trip-v1`。改了 `CORE` 清單或快取規則就把版本加一。
@@ -36,5 +36,5 @@ Howard 和女朋友的胡志明四天三夜，旅程 **2027/1/15（五）–1/18
 - 已訂：VN571 去（1/15 07:45 桃園 T2 → 10:25 新山一 T2）、VJ842 回（1/18 13:35 新山一 T2 → 18:00 桃園 **T1**）、Three Oaks 4 三晚。
 - 待訂：1/16 古芝地道 + 湄公河一日團、1/17 19:00 Anan Saigon。越捷託運行李待確認。
 - 待決定：大餐用 Anan 還是 Quince／CieL；La Siesta Premium Saigon 存起來的用途；Quang Trung Night Market 的位置；要不要排按摩；飲食禁忌。
-- Firebase：`/hcmc` 的規則還沒加（2026/12/22），加好之前同步不會動。
+- Firebase：`trips.hcmc` 規則已寫進 `taiwan/firebase-rules.json`（2026/12/22），要等 Howard 貼到台灣專案主控台發布後同步才會動。
 - 未知：飯店地址（只知道在第一郡西側、Cách Mạng Tháng Tám 路一帶）、一日團接送時間。

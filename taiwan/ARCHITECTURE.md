@@ -129,7 +129,7 @@
 | `/inbox/{id}` | 網站（只能新增，或收回狀態仍是 `new` 的項目；不能覆寫）、Claude（write-data 改狀態） | `{text, by, ts, status}` |
 | `/places`、`/removed` | 只有排程工具與 write-data | 新增的地點、被移除的地點（定期併回 `places.json`） |
 | `/google/{pid}` | 只有 `refresh-google` 排程（網站只讀） | Google 評分、評論數、地址、營業時間、最多 5 則評論與更新時間 `u`；Howard 2026-10-25 決定存入，需手動把 `firebase-rules.json` 貼到主控台才讀得到 |
-| `/trips/` | 無 | 預留，規則不開放 |
+| `/trips/` | 胡志明頁（`../hcmc/`） | 只開放 `/trips/hcmc`（行程、待辦、愛心），其餘預留 |
 
 規則存在 `firebase-rules.json`：預設全部不可讀寫，只開放上表的路徑，並檢查欄位型別與大小（星等 1 到 5、心得 ≤ 200 字、`ym` 為 `YYYY-MM`、不允許多餘欄位）。身分只是前端區分，不是安全機制。
 

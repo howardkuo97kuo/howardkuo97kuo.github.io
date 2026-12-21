@@ -87,7 +87,45 @@
     },
     "trips": {
       ".read": false,
-      ".write": false
+      ".write": false,
+      "hcmc": {
+        ".read": true,
+        "plan": {
+          "$date": {
+            ".write": "$date.matches(/^2027-01-1[5-8]$/)",
+            ".validate": "newData.hasChildren(['stops', 'by', 'ts'])",
+            "stops": {
+              ".validate": "newData.hasChildren()"
+            },
+            "by": {
+              ".validate": "newData.val() === 'apong' || newData.val() === 'baobao'"
+            },
+            "ts": {
+              ".validate": "newData.isNumber()"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "checks": {
+          "$id": {
+            ".write": true,
+            ".validate": "newData.isBoolean()"
+          }
+        },
+        "hearts": {
+          "$who": {
+            ".write": "$who === 'apong' || $who === 'baobao'",
+            "$k": {
+              ".validate": "newData.val() === true"
+            }
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
     }
   }
 }

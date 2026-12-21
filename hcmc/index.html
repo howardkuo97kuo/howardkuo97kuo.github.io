@@ -500,7 +500,7 @@ dialog.who h2{margin:0 0 4px}
 <dialog class="who" id="meDlg" aria-labelledby="meTitle">
   <h2 id="meTitle">你是誰？</h2>
   <p class="note">改行程、按愛心時會顯示名字。只記在這支手機。</p>
-  <div class="actions"><button class="btn primary" type="button" data-me="howard">Howard</button><button class="btn primary" type="button" data-me="baobao">寶寶</button><button class="btn" type="button" data-me="close">取消</button></div>
+  <div class="actions"><button class="btn primary" type="button" data-me="apong">阿胖</button><button class="btn primary" type="button" data-me="baobao">寶寶</button><button class="btn" type="button" data-me="close">取消</button></div>
 </dialog>
 <div class="toast" id="toast" role="status"></div>
 
@@ -510,7 +510,7 @@ dialog.who h2{margin:0 0 4px}
 const $=s=>document.querySelector(s);
 
 /* ---------- trip data ----------
-   Default itinerary. The live one is in Firebase /hcmc/plan/{YYYY-MM-DD} and wins when present.
+   Default itinerary. The live one is in Firebase /trips/hcmc/plan/{YYYY-MM-DD} and wins when present.
    hm = local time at that stop; tz = its zone (+08:00 Taipei, otherwise +07:00 Ho Chi Minh).
    lock = flights and airport check-in: can't be edited, moved or deleted. opt = shown as 可選. */
 const DAYS=[
@@ -641,7 +641,7 @@ const CHECKS=[
  ]}
 ];
 /* The two of us. Keys are Firebase path names: never rename them. */
-const PEOPLE={howard:"Howard",baobao:"寶寶"};
+const PEOPLE={apong:"阿胖",baobao:"寶寶"};   // same people and keys as the Taiwan site
 const STOP_ICONS=[["pin","地點"],["food","吃"],["cup","咖啡"],["museum","景點"],["bag","購物"],["moon","夜晚"],["boat","船"],["bus","交通"],["bed","飯店"],["tree","郊外"]];
 
 /* ---------- helpers ---------- */
@@ -665,7 +665,9 @@ function toast(msg,action){
 async function copy(text){try{await navigator.clipboard.writeText(text)}catch(e){const a=document.createElement("textarea");a.value=text;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(_){}a.remove()}toast("已複製 "+text)}
 
 /* ---------- who am I ---------- */
-let ME=store.get(KEY("me"),null);if(!PEOPLE[ME])ME=null;
+/* Default to whoever this phone picked on the Taiwan site (same origin, localStorage twWho). */
+let ME=store.get(KEY("me"),null);if(ME==="howard")ME="apong";
+if(!PEOPLE[ME]){let tw=null;try{tw=localStorage.getItem("twWho")}catch(e){}ME=PEOPLE[tw]?tw:null}
 const meDlg=$("#meDlg");let meThen=null;
 function renderMe(){$("#meBtn").textContent=ME?PEOPLE[ME]:"我是誰？"}
 function askMe(then){meThen=then||null;if(meDlg.showModal)meDlg.showModal();else meDlg.setAttribute("open","")}
@@ -675,11 +677,11 @@ meDlg.addEventListener("click",e=>{const b=e.target.closest("button[data-me]");i
   if(b.dataset.me!=="close"){ME=b.dataset.me;store.set(KEY("me"),ME);renderMe();renderList();if(curDay)selectDay(curDay,false)}
   meDlg.close();const f=meThen;meThen=null;if(f&&ME)f()});
 
-/* ---------- live data (Firebase Realtime Database, /hcmc) ----------
-   One stream for the whole /hcmc subtree: plan/{date}, checks/{id}, hearts/{who}/{placeKey}.
+/* ---------- live data (Firebase Realtime Database, the Taiwan site's database, /trips/hcmc) ----------
+   One stream for the whole /trips/hcmc subtree: plan/{date}, checks/{id}, hearts/{who}/{placeKey}.
    Last-seen copy is kept on the device so the page still works offline. */
-const FIREBASE_URL="https://thailand-2026-7304d-default-rtdb.asia-southeast1.firebasedatabase.app";
-const ROOT=FIREBASE_URL+"/hcmc";
+const FIREBASE_URL="https://taiwan-trips-default-rtdb.asia-southeast1.firebasedatabase.app";
+const ROOT=FIREBASE_URL+"/trips/hcmc";
 let LIVE=store.get(KEY("live"),{})||{};
 let SYNC="wait";   // wait | ok | off (offline / no stream) | denied (rules not set yet)
 function setAt(obj,path,val){
@@ -937,7 +939,7 @@ $("#flights").innerHTML=FLIGHTS.map(f=>`<div class="panel"><div class="head"><di
  <div class="route"><div class="end"><b>${f.dep}</b><span>${f.from} ${f.fromT}</span></div><div class="mid">${icon("arrow")}${f.dur}</div><div class="end arr"><b>${f.arr}</b><span>${f.to} ${f.toT}</span></div></div>
  <div class="foot">${f.foot} · 時間皆為當地時間</div></div>`).join("");
 
-/* ---------- checklist (shared: /hcmc/checks/{id}) ---------- */
+/* ---------- checklist (shared: /trips/hcmc/checks/{id}) ---------- */
 const PRESET_DONE={flight:true,hotel:true};
 let localDone=store.get(KEY("checks"),{});
 const isDone=id=>{const lc=LIVE.checks||{};if(id in lc)return !!lc[id];if(id in localDone)return !!localDone[id];return !!PRESET_DONE[id]};
