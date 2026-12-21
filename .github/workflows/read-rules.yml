@@ -1,0 +1,27 @@
+# Lets Claude read the live database rules (they only live in the Firebase console), so it can hand Howard
+# a complete merged rules JSON to paste back. Howard agreed 2026/12/21. Output: rules.json on the `snapshot` branch.
+# Rules are not secret, but note the snapshot branch is public. Needs the repository secret FIREBASE_SECRET.
+name: read-rules
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read rules
+        env:
+          FB_SECRET: ${{ secrets.FIREBASE_SECRET }}
+        run: |
+          set -e
+          DB="https://thailand-2026-7304d-default-rtdb.asia-southeast1.firebasedatabase.app"
+          FB_SECRET=$(printf %s "$FB_SECRET" | tr -d '[:space:]')
+          [ -n "$FB_SECRET" ] || { echo "::error::FIREBASE_SECRET is not set"; exit 1; }
+          git clone -q --branch snapshot --depth 1 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" s 2>/dev/null || { git init -q s && git -C s checkout -q -b snapshot; }
+          CODE=$(curl -sS "$DB/.settings/rules.json?auth=$FB_SECRET" -o s/rules.json -w '%{http_code}')
+          [ "$CODE" = 200 ] || { echo "::error::rules read failed HTTP $CODE"; rm -f s/rules.json; exit 1; }
+          cd s
+          git -c user.name=github-actions -c user.email=actions@github.com add -A
+          git -c user.name=github-actions -c user.email=actions@github.com commit -qm "snapshot rules" || true
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" snapshot
