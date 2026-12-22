@@ -36,5 +36,5 @@ Howard 和女朋友的胡志明四天三夜，旅程 **2027/1/15（五）–1/18
 - 已訂：VN571 去（1/15 07:45 桃園 T2 → 10:25 新山一 T2）、VJ842 回（1/18 13:35 新山一 T2 → 18:00 桃園 **T1**）、Three Oaks 4 三晚。
 - 待訂：1/16 古芝地道 + 湄公河一日團、1/17 19:00 Anan Saigon。越捷託運行李待確認。
 - 待決定：大餐用 Anan 還是 Quince／CieL；La Siesta Premium Saigon 存起來的用途；Quang Trung Night Market 的位置；要不要排按摩；飲食禁忌。
-- Firebase：`trips.hcmc` 規則已寫進 `taiwan/firebase-rules.json`（2026/12/22），要等 Howard 貼到台灣專案主控台發布後同步才會動。
+- Firebase：`trips.hcmc` 規則已由 Howard 發布，2026/12/23 在線上測過讀寫、存行程與復原，同步正常。
 - 未知：飯店地址（只知道在第一郡西側、Cách Mạng Tháng Tám 路一帶）、一日團接送時間。
