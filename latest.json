@@ -93845,6 +93845,7 @@
     "hcmc": {
       "checks": {
         "card": false,
+        "passport": true,
         "usd": false
       }
     }
