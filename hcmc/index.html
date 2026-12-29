@@ -521,7 +521,7 @@ const DAYS=[
   {hm:"20:00",i:"food",n:"晚餐：Bếp Mẹ Ỉn",vn:"Bếp Mẹ Ỉn – Vietnamese Restaurant",go:"4.8 分那家，在 Bùi Viện 附近",body:"我們的附註：Must Try 都好吃。",q:"Bếp Mẹ Ỉn Vietnamese Restaurant Bui Vien"},
   {hm:"21:30",i:"moon",n:"Bùi Viện 步行街",vn:"Phố đi bộ Bùi Viện",go:"步行",body:"週六晚最熱鬧。累了就只走一圈。酒吧先問價，注意隨身物品。",q:"Phố đi bộ Bùi Viện"}
  ]},
- {d:17,wd:"日",title:"經典路線與大餐",tag:"市區",tip:"中午最熱，14:30 回飯店休息，傍晚再出門。",stops:[
+ {d:17,wd:"日",title:"經典路線與美食夜遊",tag:"市區",tip:"中午最熱，14:30 回飯店休息，傍晚再出門。",stops:[
   {hm:"07:30",i:"food",n:"早餐：Phở Minh",vn:"Phở Minh",go:"",body:"我們的附註：必比登推薦。",q:"Phở Minh Ho Chi Minh"},
   {hm:"08:30",i:"museum",n:"獨立宮",vn:"Dinh Độc Lập",go:"約 1.5 小時 · 約 65,000₫",body:"南越總統府，地下室作戰指揮室值得看。中午可能休息，以現場為準。",q:"Dinh Độc Lập"},
   {hm:"10:15",i:"museum",n:"戰爭遺跡博物館",vn:"Bảo tàng Chứng tích Chiến tranh",go:"步行到隔壁 · 約 40,000₫",body:"越戰史料，部分照片很衝擊，心理準備一下。約 1.5 小時。",q:"Bảo tàng Chứng tích Chiến tranh"},
@@ -529,11 +529,10 @@ const DAYS=[
   {hm:"13:30",i:"museum",n:"新定教堂 + 新定市場",vn:"Nhà thờ Tân Định",go:"Grab 約 10 分",body:"粉紅色教堂拍照，旁邊市場賣布料和在地小吃。",q:"Nhà thờ Tân Định"},
   {hm:"14:30",i:"bed",n:"回飯店休息",vn:"",go:"",body:"",q:""},
   {hm:"16:30",i:"boat",n:"Saigon Waterbus 看日落",vn:"Bến Bạch Đằng",go:"Grab 到 Bạch Đằng 碼頭",body:"搭到 Bình An 或 Thanh Đa 再坐回來，約 1–1.5 小時。日落約 17:45。班次先查時刻表。",q:"Saigon Waterbus Bạch Đằng"},
-  {hm:"19:00",i:"food",n:"大餐：Anan Saigon",vn:"Anan Saigon",go:"要先訂位",body:"這趟的一頓大餐，現代越南菜，人均超過 100 萬₫。",q:"Anan Saigon"},
-  {hm:"21:00",i:"moon",n:"Hồ Thị Kỷ 夜市",vn:"Chợ đêm Hồ Thị Kỷ",go:"Grab 約 10 分",opt:true,body:"小吃巷加花市，吃甜點、宵夜。回飯店後順便把行李收一收。",q:"Chợ đêm Hồ Thị Kỷ"}
+  {hm:"18:30",i:"food",n:"機車美食夜遊（Klook）",vn:"Bò Kho Gánh Sài Gòn 等 7 站",go:"飯店接送或集合 · 約 4 小時 · 出發時間依訂單",body:"機車後座，空腹去，當晚不另外吃晚餐。清單：Bò Kho Gánh（必比登燉牛肉）、Nguyễn Thiện Thuật 公寓、烤糯米香蕉、胡氏紀花市、柬埔寨市集、Banh Mi 24、豆花。",q:""},
  ]},
  {d:18,wd:"一",title:"最後一碗河粉，回家",tag:"移動日",tip:"週一早上會塞車，10:00 一定要出發去機場。",stops:[
-  {hm:"07:30",i:"food",n:"早餐：Phở Việt Nam",vn:"Phở Việt Nam",go:"",body:"我們的附註：米其林推薦。不想吃河粉就換 Bò Kho Gánh（燉牛肉）。",q:"Phở Việt Nam Ho Chi Minh"},
+  {hm:"07:30",i:"food",n:"早餐：Phở Việt Nam",vn:"Phở Việt Nam",go:"",body:"我們的附註：米其林推薦。",q:"Phở Việt Nam Ho Chi Minh"},
   {hm:"08:30",i:"bag",n:"補買伴手禮",vn:"Chợ Bến Thành",go:"濱城市場或附近超市",body:"咖啡、腰果、果乾、胡椒、蓮花茶。",q:"Chợ Bến Thành"},
   {hm:"09:30",i:"bed",n:"回飯店退房",vn:"",go:"",body:"行李秤一下，越捷超重很貴。",q:""},
   {hm:"10:00",i:"bus",n:"Grab 去機場",vn:"Sân bay Tân Sơn Nhất",go:"約 45 分 · 15–25 萬₫",body:"",q:"Tan Son Nhat International Airport Terminal 2"},
@@ -545,11 +544,11 @@ const DAYS=[
 DAYS.forEach(day=>day.stops.forEach((s,i)=>{s.id="s"+day.d+"-"+i}));
 const DEADLINES=[
  {t:"2027-01-01T23:59+08:00",lbl:"電子簽證送件（建議）",hm:"01/01 23:59",view:"todo",go:"evisa.gov.vn · 約 3–5 個工作天"},
- {t:"2027-01-10T23:59+08:00",lbl:"訂好一日團與 Anan",hm:"01/10 23:59",view:"todo",go:"Klook / KKday、餐廳訂位"},
+ {t:"2027-01-10T23:59+08:00",lbl:"訂好一日團與美食夜遊",hm:"01/10 23:59",view:"todo",go:"Klook / KKday、餐廳訂位"},
  {t:"2027-01-15T05:45+08:00",lbl:"到桃園 T2",hm:"01/15 05:45"},
  {t:"2027-01-15T07:45+08:00",lbl:"VN571 起飛",hm:"01/15 07:45"},
  {t:"2027-01-16T07:00+07:00",lbl:"一日團接送",hm:"01/16 07:00"},
- {t:"2027-01-17T19:00+07:00",lbl:"Anan Saigon 晚餐",hm:"01/17 19:00"},
+ {t:"2027-01-17T18:30+07:00",lbl:"機車美食夜遊",hm:"01/17 18:30"},
  {t:"2027-01-18T10:00+07:00",lbl:"出發去機場",hm:"01/18 10:00"},
  {t:"2027-01-18T13:35+07:00",lbl:"VJ842 起飛",hm:"01/18 13:35"}
 ];
@@ -572,7 +571,7 @@ const PLACES=[
  {k:"spot",s:"in",day:"1/17",n:"新定教堂",vn:"Nhà thờ Tân Định",note:"粉紅教堂，拍照很好看。",q:"Nhà thờ Tân Định"},
  {k:"spot",s:"in",day:"1/17",n:"新定市場",vn:"Chợ Tân Định",note:"就在教堂旁邊，比濱城市場生活化。",q:"Chợ Tân Định"},
  {k:"spot",s:"in",day:"1/17",n:"Saigon Waterbus",vn:"Bến Bạch Đằng",note:"搭一段來回看日落，班次先查。",q:"Saigon Waterbus Bạch Đằng"},
- {k:"spot",s:"in",day:"1/17",n:"Hồ Thị Kỷ 夜市",vn:"Chợ đêm Hồ Thị Kỷ",note:"晚餐後吃甜點、宵夜（可選）。",q:"Chợ đêm Hồ Thị Kỷ"},
+ {k:"spot",s:"in",day:"1/17",n:"Hồ Thị Kỷ 夜市",vn:"Chợ đêm Hồ Thị Kỷ",note:"1/17 美食夜遊會經過胡氏紀花市。",q:"Chợ đêm Hồ Thị Kỷ"},
  {k:"spot",s:"bk",n:"平西市場",vn:"Chợ Bình Tây",note:"在第六郡，來回加逛 2.5–3 小時。想去可以換掉 1/15 下午的濱城市場。",q:"Chợ Bình Tây"},
  {k:"spot",s:"cut",n:"Quang Trung Night Market",vn:"",note:"跟 Hồ Thị Kỷ 夜市重複，位置也還沒確認。",q:"Quang Trung Night Market Ho Chi Minh"},
  {k:"spot",s:"cut",n:"La Siesta Premium Saigon",vn:"5 星級飯店",note:"飯店已訂 Three Oaks 4。如果是想去它的頂樓酒吧或 SPA，再排進晚上。",q:"La Siesta Premium Saigon"},
@@ -582,14 +581,14 @@ const PLACES=[
  {k:"food",s:"in",day:"1/16 晚",n:"Bếp Mẹ Ỉn – Vietnamese Restaurant",vn:"₫10–60 萬 · 4.8 · 米其林",mine:"Must Try 都好吃",note:"靠近 Bùi Viện，吃完直接走過去。",q:"Bếp Mẹ Ỉn Vietnamese Restaurant Bui Vien"},
  {k:"food",s:"in",day:"1/17 早",n:"Phở Minh",vn:"₫1–10 萬 · 4.4",mine:"必比登推薦",q:"Phở Minh Ho Chi Minh"},
  {k:"food",s:"in",day:"1/17 午",n:"Mặn Mòi（Tao Đàn 店）",vn:"越南菜 · 4.5",note:"就在戰爭遺跡博物館旁邊。",q:"Mặn Mòi Tao Đàn"},
- {k:"food",s:"in",day:"1/17 晚",n:"Anan Saigon",vn:"越南菜 · 超過 ₫100 萬",note:"這趟的大餐，要先訂位。",q:"Anan Saigon"},
+ {k:"food",s:"in",day:"1/17 晚",n:"機車美食夜遊",vn:"Klook · 7 站小吃 · NT$977／人",note:"含必比登 Bò Kho Gánh。24 小時前可免費取消。",q:""},
  {k:"food",s:"in",day:"1/18 早",n:"Phở Việt Nam",vn:"₫10–20 萬 · 4.5",mine:"米其林推薦",q:"Phở Việt Nam Ho Chi Minh"},
  {k:"food",s:"bk",n:"Cục Gạch",vn:"Cuc Gach Quán",note:"老房子裡的家常越南菜，在新定教堂附近。1/17 午餐想換就換這家。",q:"Cục Gạch Quán"},
  {k:"food",s:"bk",n:"Bếp Mẹ Ỉn（另一家分店）",vn:"₫20–30 萬 · 4.6",note:"在濱城市場附近，1/15 晚餐想換可以用。",q:"Bếp Mẹ Ỉn Lê Thánh Tôn"},
  {k:"food",s:"bk",n:"Mặn Mòi（Bến Nghé 店）",vn:"4.7",note:"同品牌另一家，在市中心。",q:"Mặn Mòi Bến Nghé"},
- {k:"food",s:"bk",n:"Bò Kho Gánh Sài Gòn",vn:"₫10–20 萬 · 4.1",note:"燉牛肉配法國麵包，1/18 早餐的備案。",q:"Bò Kho Gánh Sài Gòn"},
+ {k:"food",s:"bk",n:"Bò Kho Gánh Sài Gòn",vn:"₫10–20 萬 · 4.1",note:"燉牛肉配法國麵包。1/17 美食夜遊會吃到。",q:"Bò Kho Gánh Sài Gòn"},
  {k:"food",s:"bk",n:"Phở Phượng",vn:"₫1–10 萬 · 4.2",note:"已經排了兩家河粉，這家備用。",q:"Phở Phượng"},
- {k:"food",s:"bk",n:"Quince Saigon",vn:"大餐備案",note:"木火燒烤的現代料理。想換掉 Anan 就選這家。",q:"Quince Saigon"},
+ {k:"food",s:"bk",n:"Quince Saigon",vn:"大餐備案",note:"木火燒烤的現代料理。想吃大餐就選這家。",q:"Quince Saigon"},
  {k:"food",s:"bk",n:"CieL Dining",vn:"精緻料理 · 4.8",note:"套餐型的精緻料理，要訂位。",q:"CieL Dining Saigon"},
  {k:"food",s:"cut",n:"AKUNA Restaurant",vn:"超過 ₫100 萬 · 4.3",note:"大餐已經有三個選擇，這家評分最低。",q:"AKUNA Restaurant Saigon"},
  {k:"food",s:"cut",n:"Sol Kitchen & Bar",vn:"拉丁美洲料理 · 超過 ₫100 萬",note:"只有三個晚上，先吃越南菜。",q:"Sol Kitchen & Bar Saigon"},
@@ -603,7 +602,7 @@ const CHECKS=[
   ["evisa","申請越南電子簽證","官方網站 evisa.gov.vn，約 US$25（單次）。入境日填 1/15、口岸選新山一機場，英文姓名和護照一致。核准信印出來。","1/1"],
   ["bag","確認越捷回程託運行李","廉航票常只含 7 公斤手提，要帶伴手禮就先加購。",""],
   ["tour","訂 1/16 一日團","古芝地道 + 湄公河，有飯店接送。看清楚含不含午餐、門票、中文導遊。","1/10"],
-  ["anan","訂 Anan Saigon","1/17（日）19:00 兩位。","1/10"],
+  ["foodtour","訂 1/17 機車美食夜遊","Klook，兩位。確認出發時間與接送地點。","1/10"],
   ["esim","買 eSIM","4 天 5–10GB 足夠。",""],
   ["insure","旅平險與不便險","",""],
   ["usd","換美金","新版、無折痕的 100 元面額，到當地換越南盾。",""],
