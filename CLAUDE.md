@@ -22,7 +22,8 @@ Howard 所有旅行網站放在這一個 repo，GitHub Pages 發佈 `main` 到 h
   （清邁 `cnx`、胡志明 `hcm-`／`hcmc-`、台灣 `tw`、首爾的快取 `seoul-`），每個 service worker **只清自己前綴的快取**。
   例外：首爾站的 localStorage 鍵沒有前綴（`pin`、`day`、`checks`、`rate`、`a2hsDone`），旅程已結束所以沒改，新網站不要用這些名字。
 - **根目錄不放 service worker**：它的範圍會蓋住所有旅行。
-- 每個網站頂端有「‹ 所有旅行」連到 `../`。
+- 每個網站頂端有「‹ 所有旅行」連到 `../`，另有一排直接連到其他三站的連結（清邁在頂端，其他三站在頁尾）。
+  新增旅行時，除了 `TRIPS`，也要在每一站的那排連結加上新站。
 
 ## Workflow 與密鑰（repo 根目錄 `.github/workflows/`）
 | 檔案 | 屬於 | 密鑰 | 寫到的分支 |

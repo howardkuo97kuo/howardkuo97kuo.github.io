@@ -132,13 +132,14 @@ if (existsSync(itDir)) {
 
 // 不得殘留清邁站的內容（docs、CLAUDE.md 與本腳本會合法提到，不掃）
 const LEFTOVER = /\b(cnx|Thailand|Bangkok)\b|清邁/;
+const TRIP_LINK = '<a href="../chiangmai/">清邁</a>'; // 頁尾連到清邁站的連結是刻意的，只放行這一個寫法
 const skip = new Set(['.git', 'node_modules', 'docs', 'scripts']);
 const scan = (dir) => {
   for (const name of readdirSync(dir)) {
     if (skip.has(name) || name === 'CLAUDE.md') continue;
     const p = join(dir, name);
     if (statSync(p).isDirectory()) scan(p);
-    else if (/\.(json|html|js|mjs|css|yml|yaml|md|webmanifest)$/.test(name) && LEFTOVER.test(readFileSync(p, 'utf8'))) {
+    else if (/\.(json|html|js|mjs|css|yml|yaml|md|webmanifest)$/.test(name) && LEFTOVER.test(readFileSync(p, 'utf8').replaceAll(TRIP_LINK, ''))) {
       err(relative(root, p), '殘留清邁站內容（cnx／Thailand／Bangkok／清邁）');
     }
   }

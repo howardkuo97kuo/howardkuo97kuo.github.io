@@ -229,6 +229,11 @@ dl.facts dd.code{font-family:var(--mono);font-size:17px;letter-spacing:.06em}
 .sos a b{display:block;font-size:28px;color:var(--sign);font-weight:800;line-height:1.1}
 .sos a span{font-size:13px}
 
+/* links to the other trips */
+.trips{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:32px}
+.trips a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}
+.trips a:hover{text-decoration:underline}
+
 /* bottom nav */
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
 .nav .wrap{display:grid;grid-template-columns:repeat(5,1fr);padding:0}
@@ -445,6 +450,8 @@ dialog.taxi::backdrop{background:rgba(20,20,20,.6)}
   <p class="note" style="margin-top:12px">電話是 2026/11 查到的資料，出發前可到外交部領事事務局網站再確認。</p>
 </section>
 </main>
+
+<nav class="wrap trips" aria-label="其他旅行"><a href="../">‹ 所有旅行</a><a href="../chiangmai/">清邁</a><a href="../hcmc/">胡志明</a><a href="../taiwan/">台灣</a></nav>
 
 <nav class="nav" aria-label="主要分頁">
   <div class="wrap">
