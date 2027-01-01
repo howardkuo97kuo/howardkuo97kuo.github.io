@@ -1,7 +1,7 @@
 /* Offline support: the page is network-first (so updates show up when online),
    fonts and icons are cache-first. Works on the subway without signal once loaded. */
-const CACHE = "seoul-trip-v1";
-const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/apple-touch-icon.png"];
+const CACHE = "seoul-trip-v2";
+const CORE = ["./", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -36,9 +36,9 @@ self.addEventListener("fetch", e => {
 
   e.respondWith(
     fetch(req).then(res => {
-      const copy = res.clone();
-      caches.open(CACHE).then(c => c.put(req, copy));
+      // Only keep real pages: a redirect to the login page must not replace the saved copy.
+      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
       return res;
-    }).catch(() => caches.match(req).then(hit => hit || caches.match("./index.html")))
+    }).catch(() => caches.match(req).then(hit => hit || caches.match("./")))
   );
 });

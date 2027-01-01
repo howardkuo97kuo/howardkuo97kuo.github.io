@@ -1,9 +1,9 @@
 // Offline support: the page, its libraries and the last-seen data (itinerary, hearts, comments, photos, map tiles)
 // are kept on the device, so the site still opens where Chiang Mai reception is poor. Fresh data always wins online.
-const V = "cnx-v3";
+const V = "cnx-v4";
 // Other trips on this domain (hcmc-, seoul-, tw- caches) have their own workers: only cnx- caches are cleaned here.
 const WAIT = 2500;   // on a weak signal, how long the page waits for the network before showing the saved copy
-const SHELL = ["./", "index.html", "places.json", "michelin-bib.svg", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-180.png"];
+const SHELL = ["./", "places.json", "michelin-bib.svg", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-180.png"];
 const LIMITS = { "cnx-photos": 400, "cnx-tiles": 600 };
 
 self.addEventListener("install", e => {

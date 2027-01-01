@@ -29,7 +29,7 @@ Howard 和女朋友的胡志明四天三夜，旅程 **2027/1/15（五）–1/18
 - 測試時不要寫真資料：先換掉 `window.fetch` 與 `window.EventSource`，再用 `document.open()/write()` 重新載入頁面（2026/12/22、12/24 這樣測過編輯、衝突、復原、愛心、勾選）。網址不能帶 `?nosync`；瀏覽器窗格隱藏時 `requestAnimationFrame` 不會跑，要一起換成 `setTimeout`。
 
 ## 離線
-- `hcmc/sw.js` 的範圍只有 `hcmc/`，快取名 `hcmc-trip-v2`。小張照片（640）安裝時就存，大張看過才存；離線沒有大張時改用小張。改了 `CORE` 清單或快取規則就把版本加一。
+- `hcmc/sw.js` 的範圍只有 `hcmc/`，快取名 `hcmc-trip-v3`。小張照片（640）安裝時就存，大張看過才存；離線沒有大張時改用小張。改了 `CORE` 清單或快取規則就把版本加一。
 - 同一個網域上的每個 worker 只清自己前綴的快取（`cnx-`、`seoul-`、`hcmc-`、`tw-`）。根目錄不放 worker。
 
 ## 修改後檢查

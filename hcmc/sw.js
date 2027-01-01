@@ -2,8 +2,8 @@
    The page is network-first so edits show up when online; photos and icons are cache-first.
    The small photos are saved on install; bigger ones as they are seen. Offline, a missing big photo falls back to its small one.
    The cache name starts with "hcmc-": every site on this domain clears only its own prefix. */
-const CACHE = "hcmc-trip-v2";
-const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/apple-touch-icon.png",
+const CACHE = "hcmc-trip-v3";
+const CORE = ["./", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/apple-touch-icon.png",
   ...["skyline", "citynight", "cityhall", "postoffice", "tandinh", "market", "mekong", "boat", "cuchi", "pho", "banhmi", "egg"].map(k => `./photos/${k}-640.webp`)];
 
 self.addEventListener("install", e => {
@@ -40,6 +40,6 @@ self.addEventListener("fetch", e => {
     fetch(req).then(res => {
       if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
       return res;
-    }).catch(() => caches.match(req, { ignoreSearch: true }).then(hit => hit || caches.match("./index.html")))
+    }).catch(() => caches.match(req, { ignoreSearch: true }).then(hit => hit || caches.match("./")))
   );
 });

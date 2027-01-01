@@ -1,0 +1,18 @@
+# 不發佈到 Cloudflare 的檔案（語法同 .gitignore）
+.git
+.github
+.gitignore
+.assetsignore
+.wrangler
+node_modules
+wrangler.jsonc
+*.md
+__pycache__
+/chiangmai/docs
+/chiangmai/tools
+/chiangmai/worker
+/taiwan/docs
+/taiwan/tools
+/taiwan/scripts
+/taiwan/data/staging
+/taiwan/firebase-rules.json

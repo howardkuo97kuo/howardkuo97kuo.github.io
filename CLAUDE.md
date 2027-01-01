@@ -25,6 +25,13 @@ Howard 所有旅行網站放在這一個 repo，GitHub Pages 發佈 `main` 到 h
 - 每個網站頂端有「‹ 所有旅行」連到 `../`，另有一排直接連到其他三站的連結（清邁在頂端，其他三站在頁尾）。
   新增旅行時，除了 `TRIPS`，也要在每一站的那排連結加上新站。
 
+## 搬到 Cloudflare（進行中，Howard 2027/1/1 決定）
+- 目標：只有 Howard 和寶寶能看。第一段（1/15 出發前）網站改由 Cloudflare Worker `trips` 發佈（`wrangler.jsonc`），用 Cloudflare Access 登入；
+  兩支手機都測過登入、離線、主畫面捷徑，才把 repo 轉私人（GitHub Pages 會同時下架）。第二段（回國後）才鎖兩個 Firebase。
+- 不該發佈的檔案列在 `.assetsignore`；新增內部文件或工具時要一起加。不為其他分支產生網址，因為 `tw-snapshot`、`snapshot` 有資料庫備份。
+- Cloudflare 會把 `/x/index.html` 轉址到 `/x/`：service worker 只快取 `./`，不要快取 `index.html`（轉址過的回應離線時打不開）。
+- 沒登入時所有請求都會轉到登入頁：service worker 只存 `res.ok` 的回應；manifest 連結要有 `crossorigin="use-credentials"`。
+
 ## Workflow 與密鑰（repo 根目錄 `.github/workflows/`）
 | 檔案 | 屬於 | 密鑰 | 寫到的分支 |
 |---|---|---|---|
