@@ -223,6 +223,9 @@ dl.facts dd{text-align:right;font-size:16px}
 
 /* footer */
 .foot-p{margin-top:56px;font-size:14px;color:var(--ink-3)}
+.foot-p .trips{display:flex;flex-wrap:wrap;gap:0 20px}
+.foot-p .trips a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;text-decoration:none}
+.foot-p .trips a:hover{text-decoration:underline}
 .foot-p summary{min-height:44px;display:inline-flex;align-items:center;cursor:pointer;font-weight:600}
 .foot-p ul{margin:4px 0 0;padding:0;list-style:none}.foot-p li{padding:5px 0}
 
@@ -462,7 +465,7 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 </main>
 
 <footer class="wrap foot-p">
-  <a href="../">‹ 所有旅行（清邁、首爾、台灣）</a>
+  <nav class="trips" aria-label="其他旅行"><a href="../">‹ 所有旅行</a><a href="../chiangmai/">清邁</a><a href="../seoul/">首爾</a><a href="../taiwan/">台灣</a></nav>
   <details><summary>照片來源</summary><p>照片都來自 Wikimedia Commons，網站上有裁切和壓縮。食物照只是示意，不是那幾家店的餐點。</p><ul id="credits"></ul></details>
 </footer>
 

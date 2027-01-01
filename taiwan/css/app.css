@@ -114,6 +114,9 @@ body.is-stuck .tw-home { display: none; }
 /* ── 頁尾（照片授權） ── */
 .tw-foot { max-width: var(--wrap); margin: 0 auto; padding: 0 28px calc(24px + var(--nav-h) + var(--safe-b)); color: var(--muted); font-size: 12.5px; order: 3; }
 .tw-foot a { color: inherit; }
+.tw-trips { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.tw-trips a { color: var(--ink); display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 700; text-decoration: none; }
+.tw-trips a:hover { text-decoration: underline; }
 
 /* ── 動態：預設跟系統的「減少動態」；js/prefs.js 的 data-motion 可手動覆蓋 ── */
 @media (prefers-reduced-motion: reduce) {
