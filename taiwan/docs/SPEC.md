@@ -37,7 +37,7 @@
 | Google 資料 | **Howard 2026-10-25 決定（已知 Places 條款不允許長期保存評分、評論、營業時間，風險由 Howard 承擔）**：評分、評論數、地址、營業時間、最多 5 則最相關評論，由排程 `refresh-google`（每週一次，可手動觸發；用伺服器端金鑰 `GOOGLE_PLACES_KEY`）寫進 Firebase `/google/{pid}`；網站只讀，不再逐筆即時查。每筆都有更新時間，畫面一定要顯示「上次更新」，超過 10 天加警語「資料可能已變動，以 Google 地圖為準」。不存進 repo（`places.json` 仍禁止 `rt`、`rv`、`h`、`oh`，CI 會擋）；仍要顯示 Google 地圖資料來源與評論作者歸屬；評論數量是 Google API 的上限（最多 5 則）。照片仍即時載入、不存（參照會過期）。**AI 評語**：卡片不放原始評論，改顯示 `/google/{pid}/ai`——由 Claude 依該筆最相關的 5 則評論整理的一小段評語，以 `write-google-ai` 寫入；畫面須標示「AI 依 Google 最相關的 N 則評論整理」與整理日期，僅供參考；實際評論只在詳情頁直接展開顯示；評論更新後評語不會自動重寫 |
 | 修正地點 | 網站只改自己的標記；地點本身的修正走收件匣，由 Claude 確認後改 `places.json` |
 | 歇業與搬遷 | 地點有 `status`（`open`、`closed`、`moved`），預設只顯示 `open`，`closed` 保留紀錄但不顯示也不排進行程 |
-| 合併方式 | 每個模組開自己的分支與 PR，CI 全綠、Howard 確認才合併；`main` 設保護規則，不直接推 |
+| 合併方式 | 每個模組開自己的分支與 PR，CI 全綠、Howard 確認才合併；`main` 目前沒有分支保護（2026/12/22 合併 repo 後沒有重設），但仍不直接推 |
 | 第一批完成標準 | (1) Google 清單地點全部匯入並歸好縣市；(2) 桌面瀏覽器與手機都能開、選身分、標想去／去過並互相看到；(3) 兩人對照與點亮台灣可用；(4) CI 全綠；(5) 兩人實際用過一次，沒有擋住使用的問題 |
 | 視覺風格 | C 模組先做 2 到 3 個首頁風格小樣供阿胖與寶寶點選，選定後再全面製作 |
 
@@ -159,9 +159,9 @@
 | `js/itinerary.js`、`data/itineraries/` | 行程顯示與行程資料 | F |
 | `data/config.json`、`data/regions.json`、`data/places.json`、`data/geo/`、`data/staging/`、`tools/places-lookup.mjs`、`.github/workflows/tw-lookup-places.yml` | 設定、地區樹、地點庫、縣市邊界、匯入暫存清單與 Places 查詢工具 | A |
 | `scripts/validate.mjs`、`.github/workflows/`、`firebase-rules.json` | 格式驗證、CI、Firebase 讀寫與快照、規則存檔 | B |
-| `docs/SPEC.md`、`docs/MODULES.md`、`CLAUDE.md`、`ARCHITECTURE.md`、`.github/pull_request_template.md` | 規格（契約）、模組介面、工作說明、架構說明（結構有變就在同一個 PR 更新）、PR 範本 | B |
+| `docs/SPEC.md`、`docs/MODULES.md`、`CLAUDE.md`、`ARCHITECTURE.md`、`docs/pull_request_template.md` | 規格（契約）、模組介面、工作說明、架構說明（結構有變就在同一個 PR 更新）、PR 範本 | B |
 
-`data/config.json` 放站名、時區 `Asia/Taipei`、前綴 `tw`、分類清單、Firebase 與 Google 金鑰（金鑰限制 API 與來源網址）。localStorage 鍵與快取名都用 `tw` 開頭（`twWho`、`tw-v1`）；新增同網域檔案要加進 `sw.js` 的 `SHELL`，改了快取規則要把版本號加一。
+`data/config.json` 放站名、時區 `Asia/Taipei`、前綴 `tw`、分類清單、Firebase 與 Google 金鑰（金鑰限制 API 與來源網址）。localStorage 鍵與快取名都用 `tw` 開頭（`twWho`、`tw-v*`）；新增同網域檔案要加進 `sw.js` 的 `SHELL`，改了快取規則要把版本號加一。
 
 ## Orchestration 與協作
 
@@ -196,8 +196,8 @@
 ## 開放問題
 
 - [x] 宜蘭歸東部（2026-10-23 確認）
-- [x] 基礎設施：repo、Pages、Firebase 專案與規則、`TW_FIREBASE_SECRET`、`firebase.dbUrl` 已完成；模組啟動順序為基礎設施 → A、B → C、D、E → F（B 已合併，A 進行中）
-- [ ] Google 地圖清單：暫存清單 395 筆已用 Places 查詢並併進 `places.json`（共 522 筆含去過）；「已作廢」與老街懷舊便當兩間縣市待補
+- [x] 基礎設施：repo、Pages、Firebase 專案與規則、`TW_FIREBASE_SECRET`、`firebase.dbUrl` 已完成；模組啟動順序為基礎設施 → A、B → C、D、E → F（A 到 E 已合併，F 未開始）
+- [x] Google 地圖清單：已併進 `places.json`（2027-01-01 共 619 筆，含去過與 Takeout 比對新增的）；老街懷舊便當已更正為嘉義縣竹崎鄉
 - [x] 座標來源（2026-10-24 Howard 最終決定）：座標存 Google Places 回傳的位置；OSM 在台灣資料不足，只當備援。Howard 已知 Places 條款對座標快取的限制並接受風險；評分、評論數、營業時間仍不存 repo
 - [x] 地址 `a` 同理，沿用 Google 的 `formattedAddress`（同一風險決定）
 - [x] 去過紀錄：127 筆已匯入並寫入 Firebase
@@ -208,9 +208,9 @@
 ## 上線前清單
 
 - [x] `data/config.json` 欄位全填、沒有殘留 `cnx`、`Thailand`、`Bangkok`、`清邁`
-- [ ] Firebase 規則已貼上並存檔（收件匣改為只能新增的版本，需 Howard 重新貼上）
+- [x] Firebase 規則已貼上並存檔（含 `/trips/hcmc` 的版本 2026-12-23 在線上測過讀寫）
 - [ ] 讀寫 workflow 用空操作驗證
-- [ ] 金鑰已限制
+- [ ] 金鑰已限制 API 與來源網址，並設每日配額與預算警示（只有 Howard 能確認）
 - [x] `sw.js` 的版本號已更新
 - [x] CI 全綠
 - [ ] 手機上測試離線與加到主畫面

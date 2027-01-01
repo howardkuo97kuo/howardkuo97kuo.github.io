@@ -1374,7 +1374,9 @@
   "pid": "ChIJjZbDDjw9aTQR-4CVX09nF_k",
   "gurl": "https://www.google.com/maps/place/?q=place_id:ChIJjZbDDjw9aTQR-4CVX09nF_k",
   "src": "清單",
-  "llsrc": "google"
+  "llsrc": "google",
+  "status": "closed",
+  "note": "Google 標示永久歇業（2026-12-27 更新）"
  },
  {
   "id": "pbd31080e7d",
@@ -3698,7 +3700,9 @@
   "pid": "ChIJZ_NDEUQhaDQR--NwlT2oAbs",
   "gurl": "https://www.google.com/maps/place/?q=place_id:ChIJZ_NDEUQhaDQR--NwlT2oAbs",
   "src": "清單",
-  "llsrc": "google"
+  "llsrc": "google",
+  "status": "closed",
+  "note": "Google 標示永久歇業（2026-12-27 更新）"
  },
  {
   "id": "p8e16711e5f",
@@ -3789,8 +3793,9 @@
   "pid": "ChIJ2Ul8PO-rQjQRe93OVWFZG-g",
   "gurl": "https://www.google.com/maps/place/?q=place_id:ChIJ2Ul8PO-rQjQRe93OVWFZG-g",
   "src": "清單",
-  "note": "(Google 標示暫時關閉)",
-  "llsrc": "google"
+  "note": "Google 標示永久歇業（2026-12-27 更新）",
+  "llsrc": "google",
+  "status": "closed"
  },
  {
   "id": "p424e40f08f",
@@ -3986,7 +3991,9 @@
   "pid": "ChIJWwlcyGc1aDQRT2LlsQFWCyw",
   "gurl": "https://www.google.com/maps/place/?q=place_id:ChIJWwlcyGc1aDQRT2LlsQFWCyw",
   "src": "清單",
-  "llsrc": "google"
+  "llsrc": "google",
+  "status": "closed",
+  "note": "Google 標示永久歇業（2026-12-27 更新）"
  },
  {
   "id": "pe91d7f0dc7",
@@ -4286,7 +4293,9 @@
   "pid": "ChIJL5XhN02rQjQRgXAcee9biZ0",
   "gurl": "https://www.google.com/maps/place/?q=place_id:ChIJL5XhN02rQjQRgXAcee9biZ0",
   "src": "清單",
-  "llsrc": "google"
+  "llsrc": "google",
+  "status": "closed",
+  "note": "Google 標示永久歇業（2026-12-27 更新）"
  },
  {
   "id": "p9ff78f27af",
@@ -4320,8 +4329,9 @@
   "pid": "ChIJS2sB5XWrQjQRHjXKsPqkJpA",
   "gurl": "https://www.google.com/maps/place/?q=place_id:ChIJS2sB5XWrQjQRHjXKsPqkJpA",
   "src": "清單",
-  "note": "(Google 標示暫時關閉)",
-  "llsrc": "google"
+  "note": "Google 標示永久歇業（2026-12-27 更新）",
+  "llsrc": "google",
+  "status": "closed"
  },
  {
   "id": "p8889f50f2a",
@@ -4795,7 +4805,9 @@
   "pid": "ChIJFaSanUqpQjQRAtCdM0vdS7Q",
   "gurl": "https://www.google.com/maps/place/?q=place_id:ChIJFaSanUqpQjQRAtCdM0vdS7Q",
   "src": "清單",
-  "llsrc": "google"
+  "llsrc": "google",
+  "status": "closed",
+  "note": "Google 標示永久歇業（2026-12-27 更新）"
  },
  {
   "id": "p3040adca68",
@@ -5024,7 +5036,9 @@
   "pid": "ChIJWwWQnq-rQjQRNSokS-W_jro",
   "gurl": "https://www.google.com/maps/place/?q=place_id:ChIJWwWQnq-rQjQRNSokS-W_jro",
   "src": "清單",
-  "llsrc": "google"
+  "llsrc": "google",
+  "status": "closed",
+  "note": "Google 標示永久歇業（2026-12-27 更新）"
  },
  {
   "id": "p99ff9b29df",
@@ -6017,7 +6031,9 @@
   "pid": "ChIJ574rWaurQjQRu6ikD7bEFI4",
   "gurl": "https://www.google.com/maps/place/?q=place_id:ChIJ574rWaurQjQRu6ikD7bEFI4",
   "src": "清單",
-  "llsrc": "google"
+  "llsrc": "google",
+  "status": "closed",
+  "note": "Google 標示永久歇業（2026-12-27 更新）"
  },
  {
   "id": "pb5e98b0ea9",
@@ -8097,8 +8113,8 @@
   "id": "pf2010137b5",
   "n": "老街懷舊便當",
   "c": "美食",
-  "region": "south-pingtung",
-  "a": "941台灣竹崎鄉枋山鄉舊庄路21號 21號 21-3.21-4.21-5.21-6號1樓",
+  "region": "south-chiayi-county",
+  "a": "嘉義縣竹崎鄉中和村奮起湖",
   "ll": [
    23.5046182,
    120.69658369999998
