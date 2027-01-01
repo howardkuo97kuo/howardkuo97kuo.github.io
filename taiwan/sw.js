@@ -2,7 +2,7 @@
 // 同網域的頁面、程式、資料：網路優先（3 秒沒回應就用快取），離線時照樣打得開；
 // 地圖圖磚與外部函式庫、字型：先用快取、背景更新，圖磚最多留 TILE_MAX 張；
 // Firebase 與 Places API 一律不攔截（標記與評分要即時，離線時的標記由 sync.js 處理）。
-const VERSION = 'tw-v17';
+const VERSION = 'tw-v18';
 const TILES = 'tw-tiles-v1';
 const TILE_MAX = 400;
 const NET_TIMEOUT = 3000;
@@ -10,7 +10,6 @@ const NET_TIMEOUT = 3000;
 // 新增同網域檔案要加進這裡
 const SHELL = [
   './',
-  'index.html',
   'manifest.webmanifest',
   'css/tokens.css',
   'css/app.css',
@@ -77,7 +76,7 @@ async function networkFirst(req) {
     const hit = await cache.match(req, { ignoreSearch: req.mode === 'navigate' });
     if (hit) return hit;
     if (req.mode === 'navigate') {
-      const shell = await cache.match('index.html') ?? await cache.match('./');
+      const shell = await cache.match('./');
       if (shell) return shell;
     }
     throw err;

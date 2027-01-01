@@ -1,0 +1,9 @@
+{
+  // 四個旅行網站搬到 Cloudflare（網址 https://trips.howardkuo97.workers.dev），由 Cloudflare Access 擋住沒登入的人。
+  // 沒有建置步驟：直接發佈 repo 根目錄；不該發佈的檔案列在 .assetsignore。
+  "name": "trips",
+  "compatibility_date": "2026-12-30",
+  "workers_dev": true,
+  "preview_urls": false,   // 不為其他分支產生網址（tw-snapshot、snapshot 裡有資料庫備份）
+  "assets": { "directory": "." }
+}

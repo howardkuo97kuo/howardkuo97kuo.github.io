@@ -76,7 +76,7 @@
   兩個 workflow 的檔名（派送網址與 Claude 的做法依賴它們）、Worker 名稱 `cnx-chat`、本機密鑰路徑 `~/.cnx/`。
 
 ## 已知限制（如實記錄）
-- 清邁專屬值寫死在程式裡：日期、`Asia/Bangkok`、Firebase 網址、Worker 網址、`cnx` 開頭的 localStorage 鍵與 `cnx-v3` 快取名、`write-plan.yml` 的日期範圍。
+- 清邁專屬值寫死在程式裡：日期、`Asia/Bangkok`、Firebase 網址、Worker 網址、`cnx` 開頭的 localStorage 鍵與 `cnx-v4` 快取名、`write-plan.yml` 的日期範圍。
 - 預設行程、住宿、訂位、航班等資料與程式一起放在 `index.html`（約 2,450 行），不在 JSON。
 - Firebase 規則只存在主控台，沒有存檔。「只有 Howard 能同意執行」目前只是前端檢查。
 - 問 AI 的限流在 Worker 實例各算各的，不可靠；細節見 README。
