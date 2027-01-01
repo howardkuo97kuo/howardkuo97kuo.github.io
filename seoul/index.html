@@ -338,16 +338,13 @@ dialog.taxi::backdrop{background:rgba(20,20,20,.6)}
   <div id="flights"></div>
   <div class="panel">
     <dl class="facts">
-      <dt>訂位代號</dt><dd class="code">F3CLHG<button class="copy" data-copy="F3CLHG" aria-label="複製訂位代號"><svg class="icon"><use href="#i-copy"/></svg></button></dd>
-      <dt>機票號碼</dt><dd class="code">695-2467250877<button class="copy" data-copy="6952467250877" aria-label="複製機票號碼"><svg class="icon"><use href="#i-copy"/></svg></button></dd>
-      <dt>旅客</dt><dd>KUO SHU HAO</dd>
       <dt>艙等</dt><dd>經濟艙 Basic（V）</dd>
       <dt>託運行李</dt><dd>1 件 23 公斤</dd>
       <dt>手提行李</dt><dd>7 公斤</dd>
       <dt>改期</dt><dd>每次 TWD 2,480 加價差</dd>
       <dt>退票 / 未登機</dt><dd>各 TWD 4,960</dd>
       <dt>付款</dt><dd>13,860 哩 + TWD 8,845</dd>
-      <dt>e-Arrival Card</dt><dd>已提交<br><span style="font-family:var(--mono);white-space:nowrap">EAC-26-PA-17398357</span><br><span class="note">有效到 11/21 00:21（首爾），入境不用出示</span></dd>
+      <dt>e-Arrival Card</dt><dd>已提交<br><span class="note">有效到 11/21 00:21（首爾），入境不用出示</span></dd>
     </dl>
     <div class="foot">行動電源只能放手提行李，不能託運。長榮自 2025/3/1 起機上全程禁止使用和充電。</div>
   </div>
@@ -382,9 +379,6 @@ dialog.taxi::backdrop{background:rgba(20,20,20,.6)}
       <dt>房型</dt><dd>雅樂軒都市特大床房，不含早餐</dd>
       <dt>房費</dt><dd><b>KRW 1,524,600</b><br><span class="note" id="hotelTwd"></span></dd>
       <dt>付款方式</dt><dd>入住時在飯店付款，可能另收預授權</dd>
-      <dt>Trip.com 訂單</dt><dd class="code">1616334712445770<button class="copy" data-copy="1616334712445770" aria-label="複製訂單編號"><svg class="icon"><use href="#i-copy"/></svg></button></dd>
-      <dt>PIN 碼</dt><dd class="code">4792</dd>
-      <dt>飯店確認編號</dt><dd class="code">76431997<button class="copy" data-copy="76431997" aria-label="複製飯店確認編號"><svg class="icon"><use href="#i-copy"/></svg></button></dd>
       <dt>免費取消</dt><dd>到 11/18 23:59（首爾時間），之後收 KRW 411,400</dd>
     </dl>
     <div class="foot">入住要帶護照，旅客需年滿 19 歲。飯店不提供牙刷、牙膏與刮鬍刀，請自備。早餐自助式每人 KRW 27,000。</div>
@@ -487,7 +481,7 @@ const DAYS=[
   {t:"2026-11-19T15:15+08:00",hm:"15:15",i:"plane",n:"BR160 飛往仁川",ko:"",go:"桃園 T2 – 仁川 T1 · 2 小時 30 分",body:"波音 787-10。抵達時間 18:45（首爾）。",q:""},
   {t:"2026-11-19T18:45+09:00",hm:"18:45",i:"plane",n:"抵達仁川機場 第一航廈",ko:"인천국제공항 제1여객터미널",go:"入境、領行李",body:"e-Arrival Card 已提交，入境不用出示。打開 eSIM 行動數據，確認 Apple Wallet 的 T-money 有餘額，不夠就在 1 樓便利商店儲值。",q:"인천국제공항 제1여객터미널"},
   {t:"2026-11-19T20:00+09:00",hm:"20:00",i:"bus",n:"前往飯店",ko:"알로프트 서울 강남",go:"機場巴士 6006 · 約 1 小時以上",body:"6006 往清潭、蠶室方向，飯店附近有站，約 KRW 17,000，末班約 23:00（參考，以現場為準）。在 1 樓巴士售票處問站牌。搭計程車就出示住宿分頁的「給計程車司機看」。",q:"알로프트 서울 강남"},
-  {t:"2026-11-19T21:30+09:00",hm:"21:30",i:"bed",n:"入住江南雅樂軒",ko:"알로프트 서울 강남",go:"出示護照 · 付房費 KRW 1,524,600",body:"確認編號 76431997。房費在飯店付，可能另收預授權。",q:"알로프트 서울 강남"},
+  {t:"2026-11-19T21:30+09:00",hm:"21:30",i:"bed",n:"入住江南雅樂軒",ko:"알로프트 서울 강남",go:"出示護照 · 付房費 KRW 1,524,600",body:"房費在飯店付，可能另收預授權。",q:"알로프트 서울 강남"},
   {t:"2026-11-19T22:00+09:00",hm:"22:00",i:"food",n:"宵夜：湯飯或便利商店",ko:"국밥",go:"飯店附近",body:"第一晚簡單吃，24 小時營業的湯飯店（국밥）很常見。",q:"국밥"}
  ]},
  {d:20,wd:"五",title:"同學聚會、和女兒吃飯",tag:"同學 · 家人",stops:[
@@ -537,7 +531,7 @@ const CHECKS=[
  {g:"出發前（11/17–11/18）",items:[
   ["hotel","確認保留飯店","免費取消到 11/18 23:59（首爾時間），不取消就不用動作。","11/18"],
   ["checkin","長榮網路報到與選位","Basic 票價選位要付費。","11/19"],
-  ["earrival","填 e-Arrival Card","已提交，編號 EAC-26-PA-17398357，有效到 11/21 00:21（首爾）。入境時不用出示。",""],
+  ["earrival","填 e-Arrival Card","已提交，有效到 11/21 00:21（首爾）。入境時不用出示。",""],
   ["krw","臺銀網路預約若已送出，記得取消","改在桃園 T2 銀行櫃台現場換，帶護照即可（參考）。",""],
   ["idcard","（選）戶政事務所補辦身分證","本人帶 2 吋照片、印章或簽名。出國只需要護照。",""],
   ["esim","買 eSIM","已購買。抵達仁川後切換到韓國 eSIM 的行動數據。",""],
