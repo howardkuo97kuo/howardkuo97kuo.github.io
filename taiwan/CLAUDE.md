@@ -13,7 +13,7 @@
 - 要使用者選的，一律用**可點選的選擇題並附推薦**，不要用文字編號題。
 - 涉及檔案或多步驟任務，先用選擇題釐清再動手；使用者說「執行」、「全部都做」才直接做。
 - 只在被要求時 commit 與 push。
-- **`main` 受保護，不直接推。** 每個模組開自己的分支與 PR，CI 全綠、Howard 確認才合併；合併順序由專案聊天的總管決定。推送前先 `git pull --rebase`。
+- **不直接推 `main`。** `main` 目前沒有分支保護（2026/12/22 合併 repo 後沒有重設），靠大家遵守。 每個模組開自己的分支與 PR，CI 全綠、Howard 確認才合併；合併順序由專案聊天的總管決定。推送前先 `git pull --rebase`。
 - 電話、訂位代號、個人資訊不放進公開網站或 repo；去過只記年月（`YYYY-MM`）。
 - 金鑰（`TW_FIREBASE_SECRET`、Google 金鑰）不貼聊天、不 commit、不印出；`TW_FIREBASE_SECRET` 由 Howard 自己放進 repo Settings > Secrets and variables > Actions。
 - 回報「誰標了想去」之前，先重新讀取最新的 Firebase 資料。
@@ -24,7 +24,7 @@
 | 項目 | 值 |
 |---|---|
 | 站名 | 胖寶寶台灣行 |
-| 前綴 | `tw`（localStorage `twWho`、快取 `tw-v1`） |
+| 前綴 | `tw`（localStorage `twWho`、快取 `tw-v*`，版本號見 `sw.js`） |
 | 時區 | `Asia/Taipei` |
 | 身分 | `apong`（阿胖）、`baobao`（寶寶）；只有這兩個，不登入 |
 | 分類 | 景點、美食、小吃夜市、咖啡甜點、溫泉、住宿、購物市集 |
@@ -83,4 +83,4 @@ CI（`.github/workflows/tw-ci.yml`）在每個 PR 與 `main` 推送時跑驗證�
 
 ## 開放項目
 
-見 `docs/SPEC.md`「開放問題」與「上線前清單」。基礎設施（repo、Pages、Firebase 專案與規則、`TW_FIREBASE_SECRET`、`firebase.dbUrl`）已完成。尚待 Howard 確認的項目：repo secret `GOOGLE_PLACES_KEY`（匯入查詢用）是否已設定，以及 `data/config.json` 的 `google.placesKey`（瀏覽器用，需限制 API 與來源網址）。
+見 `docs/SPEC.md`「開放問題」與「上線前清單」。基礎設施（repo、Pages、Firebase 專案與規則、`TW_FIREBASE_SECRET`、`firebase.dbUrl`）已完成。`GOOGLE_PLACES_KEY` 已設定，每週更新正常。尚待 Howard 確認：`data/config.json` 的 `google.placesKey`（瀏覽器用）是否已限制 API 與來源網址，並設每日配額與預算警示。

@@ -2,17 +2,17 @@
 
 胖寶寶台灣行的程式怎麼分層、資料怎麼流動、哪些地方有限制。**資料格式與產品決策以 [`docs/SPEC.md`](docs/SPEC.md) 為準**（那份是契約），模組介面見 [`docs/MODULES.md`](docs/MODULES.md)，怎麼跟 Howard 合作與固定值見 [`CLAUDE.md`](CLAUDE.md)。本檔描述「現在的樣子」，每次結構有變就一起更新（規則見最後一節）。行號只是指引，請用函式名稱搜尋。
 
-最後更新：2026-10-24（刪除 `sync.js` 沒人用的 `marksOf`、`stopSync`、`isConfigured`；刪除已匯入的 `data/staging/visited-*.json`；清單加「現在營業」篩選與評分排序；地區樹補上 75 個區域（由地址推出，`regions.json` 的 `districts`）；收件匣規則改為只能新增；文件對齊現況；直覺性調整：導覽加圖示並把「收件匣」顯示為「新增地點」，身分鈕顯示「我是○○」，首次進站有三步說明；路由與檔案不變；B、C、D 已合併：樣式「環島郵路」完成，風格小樣已移除，已用真實標記資料驗證；A 資料進行中；E 收件匣與離線已合併；F 尚未開始）
+最後更新：2027-01-01（文件對齊合併後的 repo，更正歇業與縣市資料）。前次：2026-10-24（刪除 `sync.js` 沒人用的 `marksOf`、`stopSync`、`isConfigured`；刪除已匯入的 `data/staging/visited-*.json`；清單加「現在營業」篩選與評分排序；地區樹補上 75 個區域（由地址推出，`regions.json` 的 `districts`）；收件匣規則改為只能新增；文件對齊現況；直覺性調整：導覽加圖示並把「收件匣」顯示為「新增地點」，身分鈕顯示「我是○○」，首次進站有三步說明；路由與檔案不變；B、C、D 已合併：樣式「環島郵路」完成，風格小樣已移除，已用真實標記資料驗證；A 資料進行中；E 收件匣與離線已合併；F 尚未開始）
 
 ## 一句話
 
 一個沒有建置步驟的靜態網站（GitHub Pages 直接發佈 `main`），瀏覽器載入 `data/*.json` 當地點庫，並用 REST／SSE 讀寫 Firebase Realtime Database 上兩人的標記；Claude 與排程工具則在瀏覽器之外，透過 GitHub Actions 讀寫同一份 Firebase。行程推薦由 Claude 產生成 JSON 檔，網站只負責顯示。
 
 ```
-        瀏覽器（阿胖、寶寶）                       GitHub（main，受保護）
+        瀏覽器（阿胖、寶寶）                       GitHub（main）
    index.html + js/*.js（ES modules） ◄── Pages ──── data/*.json  js/  css/  docs/
         │   │                                         │
-        │   └─ REST ──► Places API（評分、營業時間，即時查，不存）
+        │   └─ REST ──► Places API（照片，即時查，不存）
         │
         │  /marks：SSE 串流 ×2        /inbox、/places：輪詢
         ▼
@@ -27,9 +27,9 @@
 | 模組 | 範圍 | 狀態 |
 | --- | --- | --- |
 | B 骨架與同步 | 外殼、路由、身分、Firebase 連線、CI、workflow | 已合併 |
-| A 資料 | `data/places.json` 與補欄位、匯入、地區細項 | 進行中；`regions.json` 已有五大區與 22 縣市，`places.json` 已匯入 Google 清單 395 筆與去過紀錄 127 筆（共 522 筆；座標、縣市、`pid` 由 Places 查詢補齊，座標標 `llsrc: google`）；暫存清單的 `q` 欄位可指定查詢字串，去過的標記（`been`、年月、心得、喜歡程度）已寫入 Firebase，暫存檔 `visited-*.json` 已刪除（git 歷史找得回） |
+| A 資料 | `data/places.json` 與補欄位、匯入、地區細項 | 已完成（2027-01-01 共 619 筆，持續維護）；`regions.json` 已有五大區與 22 縣市，`places.json` 已匯入 Google 清單 395 筆與去過紀錄 127 筆（當時共 522 筆；座標、縣市、`pid` 由 Places 查詢補齊，座標標 `llsrc: google`）；暫存清單的 `q` 欄位可指定查詢字串，去過的標記（`been`、年月、心得、喜歡程度）已寫入 Firebase，暫存檔 `visited-*.json` 已刪除（git 歷史找得回） |
 | C 介面 | `css/*.css` | 已完成：設計變數、外殼、首頁、清單、標記樣式（`tokens.css`、`app.css`、`home.css`、`places.css`、`marks.css`），手機與電腦版、深淺色已驗證；E、F 模組上線時再補 `tw-inbox-`、`tw-trip-` 樣式 |
-| D 地圖與地點庫 | `js/map.js`、`js/places.js`、`js/marks.js` | 已完成並驗證（真實資料：522 筆地點皆有 `ll` 且落在台灣，兩人各 127 筆去過，點亮 10／22 縣市）：首頁地圖、地區頁、篩選、地點詳情、標記、兩人對照、點亮台灣；樣式由 C 的 `css/home.css`、`places.css`、`marks.css` 提供；只用 `tw-map-`、`tw-place-`、`tw-mark-` 開頭的 class |
+| D 地圖與地點庫 | `js/map.js`、`js/places.js`、`js/marks.js` | 已完成並驗證（2026-10 以真實資料驗證：522 筆地點皆有 `ll` 且落在台灣，兩人各 127 筆去過，點亮 10／22 縣市）：首頁地圖、地區頁、篩選、地點詳情、標記、兩人對照、點亮台灣；樣式由 C 的 `css/home.css`、`places.css`、`marks.css` 提供；只用 `tw-map-`、`tw-place-`、`tw-mark-` 開頭的 class |
 | E 收件匣與離線 | `js/inbox.js`、`tools/`、`sw.js`、`manifest.webmanifest` | 第一版已合併：收件匣頁、離線補送、Service Worker、加到主畫面、收件匣轉查詢清單與上架工具；`index.html`、`js/app.js` 各加了幾行接線（B 的檔案，已在 PR 說明） |
 | F 行程推薦 | `js/itinerary.js`、`data/itineraries/` | 未開始，導覽列不顯示 |
 
@@ -61,7 +61,7 @@
 | `css/*.css` | 樣式（`tokens.css` 設計變數、`app.css` 外殼、`home.css`／`places.css`／`marks.css` 各畫面）；模組自己的 class 用前綴（`tw-map-`、`tw-place-`、`tw-mark-`、`tw-inbox-`、`tw-trip-`） | C |
 | `js/quick.js`、`css/quick.css` | `#/quick` 快速選擇（卡片有可滑的照片輪播、評分與營業狀態、兩行 AI 評語、米其林、今天營業時間、地址、「更多資訊」展開、另一方狀態與兩則 Google 評論；按鈕固定在畫面下緣）：一次一張尚未標記的地點（沒有 `want`、`been`、`skip`、`neutral`），按鈕／滑動（右想去、左不想去）／鍵盤（→ ← ↓ 退格）；可依大區、縣市、分類、狀態篩選；「沒意見」存成 `neutral`（看過但沒決定，不再出現在待選，用「狀態」篩選挑出來重選）；底部列出自己標了不想去的並可改回；寫入走 `sync.setMark`，`want`、`skip`、`neutral` 互斥 | 新增（B 的路由表、D 的 `marks.js` 配合） |
 | `js/inbox.js` | `#/inbox`：新增／修正／網站意見三種送件（寫 `/inbox`，≤ 500 字；網站意見前綴【意見】，每週由 Claude 排程任務整理成修改方向，站主決定後才執行，處理完標 `done` 顯示為「已處理」），每 30 秒輪詢 `/inbox` 與 `/places`（頁面隱藏時暫停），顯示處理狀態與「已查好、等併回」的地點；自己送的待處理項目可收回；離線送件先存 localStorage `twInboxQueue`，連上網路後補送。狀態：`new` 待處理、`done` 已上架、`dup` 已經有了、`skip` 不收錄 | E |
-| `sw.js`、`manifest.webmanifest`、`img/icons/` | Service Worker：快取名 `tw-v2`（圖磚 `tw-tiles-v1`，最多 400 張）；同網域檔案網路優先（3 秒逾時退回快取），離線也能開；Leaflet、字型、OSM 圖磚先用快取再背景更新；Firebase 與 Places API 不攔截。`SHELL` 列出要預先快取的檔案，新增同網域檔案要加進去。manifest 與圖示供加到主畫面（`start_url` 與 `scope` 用相對路徑，Pages 子路徑也能用） | E |
+| `sw.js`、`manifest.webmanifest`、`img/icons/` | Service Worker：快取名 `tw-v*`（版本號見 `sw.js`）（圖磚 `tw-tiles-v1`，最多 400 張）；同網域檔案網路優先（3 秒逾時退回快取），離線也能開；Leaflet、字型、OSM 圖磚先用快取再背景更新；Firebase 與 Places API 不攔截。`SHELL` 列出要預先快取的檔案，新增同網域檔案要加進去。manifest 與圖示供加到主畫面（`start_url` 與 `scope` 用相對路徑，Pages 子路徑也能用） | E |
 | `tools/inbox-to-list.mjs` | 把 `live/inbox.json` 的待處理項目轉成暫存清單（短網址會跟著轉址取店名；【修正】的不轉，列出給人工處理） | E |
 | `js/google.js` | Google 地點資料（預存版）：進站時從 Firebase `/google` 抓一次（讀進記憶體），提供 `googleOf(pid)`、`isOpenNow`（用預存的營業時段算）、`updatedLabel`、`staleDays`、`ago`；畫面一定要顯示「上次更新」，超過 10 天加警語 | D |
 | `tools/google-refresh.mjs`、`.github/workflows/tw-refresh-google.yml` | 每週一凌晨（台北 03:00）也可手動：用伺服器端金鑰 `GOOGLE_PLACES_KEY` 向 Places API 查全部地點的評分、評論數、地址、營業時間、最多 5 則評論，PATCH 進 Firebase `/google/{pid}`；失敗的保留舊資料；需 secret `GOOGLE_PLACES_KEY`、`TW_FIREBASE_SECRET` | E |
@@ -107,7 +107,7 @@
 ## 資料流
 
 ### 地點
-`data/places.json` 是唯一來源，隨網站一起發佈，啟動時載入。評分、評論數、營業時間**不存進 repo**（Places 條款限制長期保存，CI 會擋 `rt`、`rv`、`h`、`oh`），打開地點時由瀏覽器向 Places API 即時查詢，結果只放瀏覽器暫存。
+`data/places.json` 是唯一來源，隨網站一起發佈，啟動時載入。評分、評論數、營業時間**不存進 repo**（Places 條款限制長期保存，CI 會擋 `rt`、`rv`、`h`、`oh`），由每週排程寫進 Firebase `/google/{pid}`，網站只讀；只有照片由瀏覽器向 Places API 即時載入。
 
 ### 新增與修正地點
 - 初次匯入：Google 地圖清單先放進 `data/staging/import-list.json`（只有店名、分類、備註、歇業標記），由 `lookup-places` 向 Places API 查出座標、縣市、`pid`（Google 查不到座標時才用 OSM 或手動），A 確認後轉成統一格式寫進 `places.json`；「去過」紀錄同樣由 A 轉入。
@@ -125,7 +125,7 @@
 
 | 路徑 | 誰寫 | 內容 |
 | --- | --- | --- |
-| `/marks/{apong\|baobao}/{placeId}` | 網站（各寫自己那條）、Claude（write-data） | `{want?, been?, again?, skip?, ym?, stars?, like?, good?, avoid?, note?, ts}` |
+| `/marks/{apong\|baobao}/{placeId}` | 網站（各寫自己那條）、Claude（write-data） | `{want?, been?, again?, skip?, neutral?, ym?, stars?, like?, good?, avoid?, note?, ts}` |
 | `/inbox/{id}` | 網站（只能新增，或收回狀態仍是 `new` 的項目；不能覆寫）、Claude（write-data 改狀態） | `{text, by, ts, status}` |
 | `/places`、`/removed` | 只有排程工具與 write-data | 新增的地點、被移除的地點（定期併回 `places.json`） |
 | `/google/{pid}` | 只有 `refresh-google` 排程（網站只讀） | Google 評分、評論數、地址、營業時間、最多 5 則評論與更新時間 `u`；Howard 2026-10-25 決定存入，需手動把 `firebase-rules.json` 貼到主控台才讀得到 |
@@ -158,7 +158,7 @@
 
 ## 協作與發佈
 
-- `main` 受保護，不直接推。每個模組開自己的分支與 PR，CI 全綠、Howard 確認才合併，合併順序由專案聊天的總管決定。
+- `main` 目前沒有分支保護（2026/12/22 合併 repo 後沒有重設），但仍不直接推。每個模組開自己的分支與 PR，CI 全綠、Howard 確認才合併，合併順序由專案聊天的總管決定。
 - 推上 `main` 約一分鐘後 Pages 上線。
 - 契約檔（`docs/SPEC.md`、`firebase-rules.json`、`scripts/validate.mjs`、`data/regions.json`）要改，先回報總管。
 
@@ -169,7 +169,7 @@
 | Firebase 資料庫網址 | `data/config.json` 的 `firebase.dbUrl` | 公開 |
 | Firebase 密鑰 | GitHub Secret `TW_FIREBASE_SECRET` | 由 Howard 自己放進 Settings；不 commit、不印出、不貼聊天 |
 | Firebase 規則 | repo 的 `firebase-rules.json` 存檔，主控台才是生效的那份 | 改了要由 Howard 手動貼上 |
-| Google Places 金鑰（瀏覽器用） | `data/config.json` 的 `google.placesKey`（公開） | 靠 Google Cloud 限制 API 與來源網址保護；已填並運作（評分、營業時間、地點照片都用它）；建議在 Google Cloud 設每日配額與預算警示 |
+| Google Places 金鑰（瀏覽器用） | `data/config.json` 的 `google.placesKey`（公開） | 靠 Google Cloud 限制 API 與來源網址保護；已填並運作（地點照片用它；評分與營業時間改讀 Firebase `/google`）；建議在 Google Cloud 設每日配額與預算警示 |
 | Google Places 金鑰（伺服器端） | GitHub Secret `GOOGLE_PLACES_KEY` | 給 `lookup-places`（匯入）與 `refresh-google`（每週更新 Firebase `/google`）用；由 Howard 自己放進 Settings，不 commit、不印出、不貼聊天 |
 
 ## 已知限制與取捨
@@ -185,5 +185,5 @@
 
 - 任何改變結構的 PR 都要在同一個 PR 更新本檔：新增或改名檔案、路由、store 鍵、Firebase 路徑、workflow、金鑰位置、模組狀態。純粹修 bug 或調樣式不用。
 - 更新時順手改最上面的「最後更新」與「模組狀態」。
-- PR 範本（`.github/pull_request_template.md`）有一項勾選提醒；審查者看到結構有變但沒改本檔，請退回。
+- PR 範本（`docs/pull_request_template.md`，GitHub 不會自動套用，開 PR 時自己貼上）有一項勾選提醒；審查者看到結構有變但沒改本檔，請退回。
 - 本檔與 `docs/SPEC.md` 不一致時以 SPEC 為準；發現不一致，先修本檔，若是 SPEC 過時就回報總管。

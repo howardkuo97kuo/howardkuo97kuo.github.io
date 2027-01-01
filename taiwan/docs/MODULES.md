@@ -10,6 +10,7 @@
 | `#/r/<regionId>` | `region` | `js/places.js` | D |
 | `#/p/<placeId>` | `place` | `js/places.js` | D |
 | `#/compare` | `compare` | `js/marks.js` | D |
+| `#/quick` | `quick` | `js/quick.js` | 新增 |
 | `#/inbox` | `inbox` | `js/inbox.js` | E（檔案不存在時導覽列不顯示） |
 | `#/trips` | `trips` | `js/itinerary.js` | F（同上） |
 
@@ -51,7 +52,7 @@ export function mount(el, ctx) {
 | `sync.setMark(placeId, patch)` | 寫**目前身分**自己的標記。`patch` 併進現有標記，值為 `null` 的欄位移除，全空就刪除整筆；`ts` 自動補。先更新畫面，失敗會回復並丟錯，呼叫端請 `catch` 後提示 |
 | `sync.fbGet / fbPut / fbPush / fbDelete(path, …)` | 低階 REST，給 E 的收件匣用（`/inbox/…`）。規則外的路徑會被 Firebase 拒絕 |
 
-標記格式：`{want?, been?, again?, ym?('YYYY-MM'), stars?(1–5 整數), like?('love'|'ok'|'meh'), good?(≤300 字), avoid?(≤300 字), note?(≤200 字), ts}`。兩條串流（兩人的 `/marks`）由 B 開，D 不要自己開串流；`/places`、`/inbox` 用輪詢（E 自行處理）。
+標記格式：`{want?, been?, again?, skip?, neutral?, ym?('YYYY-MM'), stars?(1–5 整數), like?('love'|'ok'|'meh'), good?(≤300 字), avoid?(≤300 字), note?(≤200 字), ts}`。兩條串流（兩人的 `/marks`）由 B 開，D 不要自己開串流；`/places`、`/inbox` 用輪詢（E 自行處理）。
 
 ## 外殼的 class 與結構（給 C）
 

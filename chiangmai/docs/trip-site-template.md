@@ -1,10 +1,10 @@
-# 旅遊行程網站範本（放進新 repo 的 CLAUDE.md）
+# 旅遊行程網站範本（放進新旅程資料夾的 CLAUDE.md）
 
-從清邁員旅網站（howardkuo97kuo/howardkuo97kuo.github.io）整理而來。開新旅程時，把本檔複製成新 repo 的 `CLAUDE.md`，並填完第 1 節的欄位。凡是寫成 `{{欄位}}` 的地方都要換掉。
+從清邁員旅網站（howardkuo97kuo/howardkuo97kuo.github.io）整理而來。**新旅程不開新 repo**：在這個 repo 開一個資料夾，把本檔複製成該資料夾的 `CLAUDE.md`，填完第 1 節的欄位，並在根目錄 `index.html` 的 `TRIPS` 加一筆。共用網域的規則（localStorage 與快取要加前綴、service worker 只管自己的資料夾）見根目錄 `CLAUDE.md`。凡是寫成 `{{欄位}}` 的地方都要換掉。
 
 ## 0. 給 Claude 的開場指令
 1. 先請使用者填第 1 節；缺的欄位用點選選擇題問，不要猜。
-2. 填完後，在新 repo 搜尋 `cnx`、`Thailand`、`Bangkok`、`清邁`、`2026-10`，確認沒有殘留。
+2. 填完後，在新資料夾搜尋 `cnx`、`Thailand`、`Bangkok`、`清邁`、`2026-10`，確認沒有殘留。
 3. 做完用 `node --check` 檢查腳本，推上 `main`，等網站上線後打開確認。
 
 ## 1. 旅程設定（每次必填）
@@ -77,14 +77,14 @@
 雲端環境通常連不到 Firebase 與 github.io，所以走 Actions：
 - **讀**：`read-firebase.yml`（`path=plan` 或 `all`）把資料放到 `snapshot` 分支，再用 `gh api` 取回。
 - **寫**：`write-plan.yml`，輸入 `date`、`expect_ts`、`payload`。先備份到 `snapshot/backup/`，live 的 `ts` 與 `expect_ts` 不同就拒絕，寫完讀回比對。
-- 需要 repo secret `FIREBASE_SECRET`，由使用者自己放進 Settings > Secrets，**不要貼到聊天**。
+- 需要 repo secret；`FIREBASE_SECRET` 與 `snapshot` 分支已是清邁的，新旅程要用自己的前綴（台灣是 `TW_FIREBASE_SECRET`、`tw-snapshot`），由使用者自己放進 Settings > Secrets，**不要貼到聊天**。
 - 用 REST，不用 `gh run` 與 GraphQL（雲端環境會擋）。
 - workflow 裡的日期允許範圍要改成 `{{START}}` 到 `{{END}}`，Firebase 網址改成 `{{FB_DB}}`。
 
 ## 7. 金鑰與服務
 | 項目 | 放哪裡 | 注意 |
 |---|---|---|
-| Firebase 密鑰 | GitHub Secret `FIREBASE_SECRET`，本機工具讀 `~/.{{PREFIX}}/firebase_secret.txt` | 不 commit、不印出 |
+| Firebase 密鑰 | GitHub Secret（名稱加前綴，`FIREBASE_SECRET` 是清邁的），本機工具讀 `~/.{{PREFIX}}/firebase_secret.txt` | 不 commit、不印出 |
 | Google Places 金鑰 | `index.html` 的 `GMAPS_KEY` | 限制只能用 Places API (New)，並限制來源網址 |
 | Gemini 金鑰 | Cloudflare Worker Secret `GEMINI_API_KEY` | 不在 repo；換金鑰流程見舊站 README |
 | Worker | 手動貼到 Cloudflare 主控台部署 | 改了 `worker/index.js` 要重新部署 |
@@ -102,7 +102,7 @@
 ## 9. 上線前清單
 - [ ] 第 1 節欄位全部填完，沒有殘留 `cnx`、`Thailand`、`Bangkok`、`清邁`
 - [ ] 新建 Firebase 專案、貼上規則、存到 `firebase-rules.json`
-- [ ] 設好 `FIREBASE_SECRET`，用空操作寫入驗證 read／write workflow
+- [ ] 設好加前綴的 Firebase secret，用空操作寫入驗證 read／write workflow
 - [ ] Google Places 金鑰已限制 API 與來源網址
 - [ ] Worker 已部署，問一個問題確認 `X-Model` 標頭
 - [ ] `sw.js` 的 `V` 已更新，`SHELL` 清單完整
