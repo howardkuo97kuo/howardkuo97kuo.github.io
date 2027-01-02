@@ -37,8 +37,8 @@ Howard 和女朋友的胡志明四天三夜，旅程 **2027/1/15（五）–1/18
 - 在 repo 根目錄開本機伺服器（`python -m http.server 8765`），打開 `/hcmc/` 看手機（375px）和桌機寬度。
 
 ## 開放項目（2026/12/21）
-- 已訂：VN571 去（1/15 07:45 桃園 T2 → 10:25 新山一 T2）、VJ842 回（1/18 13:35 新山一 T2 → 18:00 桃園 **T1**）、Three Oaks 4 三晚。
-- 待訂：1/16 古芝地道 + 湄公河一日團、1/17 晚上 Klook 機車美食夜遊（取代 Anan Saigon，Howard 2026/12/24）。越捷託運行李待確認。
-- 待決定：要不要另外吃大餐（Quince／CieL）；La Siesta Premium Saigon 存起來的用途；Quang Trung Night Market 的位置；要不要排按摩；飲食禁忌。
+- 已訂：VN571 去（1/15 07:45 桃園 T2 → 10:25 新山一 T2）、VJ842 回（1/18 13:35 新山一 T2 → 18:00 桃園 **T1**）、Three Oaks 4 三晚、1/16 古芝 Bến Đình 半日團（Klook，07:00 在 212 Lê Lai 集合，約 15:30 回市區）、1/16 20:00 Bếp Mẹ Ỉn Nguyễn Thái Bình 分店。
+- 待訂：1/17 晚上 Klook 機車美食夜遊（取代 Anan Saigon，Howard 2026/12/24）。越捷託運行李待確認。
+- 待決定：1/16 16:00–20:00 空檔；要不要另外吃大餐（Quince／CieL）；La Siesta Premium Saigon 存起來的用途；Quang Trung Night Market 的位置；要不要排按摩；飲食禁忌。
 - Firebase：`trips.hcmc` 規則已由 Howard 發布，2026/12/23 在線上測過讀寫、存行程與復原，同步正常。
-- 未知：飯店地址（只知道在第一郡西側、Cách Mạng Tháng Tám 路一帶）、一日團接送時間。
+- 未知：飯店地址（只知道在第一郡西側、Cách Mạng Tháng Tám 路一帶）。湄公河改成備案（2027/1/2）。
